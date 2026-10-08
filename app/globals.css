@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal-visible {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Scroll-triggered reveal: base state + visible state (toggled by Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero entrance: gentle fade/slide, staggered via inline animation-delay */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-in {
+  opacity: 0;
+  animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Slow float for decorative blobs — subtle, not gimmicky */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(24px, -20px);
+  }
+}
+
+.drift {
+  animation: drift 14s ease-in-out infinite;
+}
+
+/* Before/after slider */
+.ba-handle {
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.ba-clip {
+  pointer-events: none;
+}
+
+/* Tab panel entrance for the Solutions section — replays on each tab switch */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-in {
+  opacity: 0;
+  animation: panel-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-in {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Thin scrollbar for the samples row */
+.samples-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.samples-scroll::-webkit-scrollbar-track {
+  background: #eaf2f9;
+  border-radius: 9999px;
+}
+.samples-scroll::-webkit-scrollbar-thumb {
+  background: #a9d1e8;
+  border-radius: 9999px;
+}
