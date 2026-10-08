@@ -1,0 +1,135 @@
+"use client";
+
+import { useState } from "react";
+import Reveal from "./Reveal";
+
+// PLACEHOLDER contact details — replace with Eman's real email/phone.
+export const CONTACT_EMAIL = "hello@pixelestatemedia.com";
+export const CONTACT_PHONE = "+1 (555) 000-0000";
+
+export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Front-end only: open the visitor's mail app with a prefilled message.
+    const subject = encodeURIComponent(`New enquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setSent(true);
+  };
+
+  const inputClass =
+    "w-full rounded-xl border border-brand-100 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 outline-none transition-all duration-300 focus:border-brand-400 focus:ring-4 focus:ring-brand-100";
+
+  return (
+    <section id="contact" className="scroll-mt-20">
+      {/* Final CTA band */}
+      <div className="relative overflow-hidden bg-ink py-20 sm:py-24">
+        <div aria-hidden="true" className="drift pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-brand-600/25 blur-3xl" />
+        <div aria-hidden="true" className="drift pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-brand-400/20 blur-3xl" style={{ animationDelay: "-7s" }} />
+        <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <Reveal>
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-300">
+              Ready when you are
+            </p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Your next listing could look this good by tomorrow
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">
+              Send us a trial batch and see the Pixel Estate Media difference —
+              free, no commitment, back in 24 hours.
+            </p>
+            <a
+              href="#contact-form"
+              className="mt-8 inline-block rounded-xl bg-brand-400 px-9 py-4 text-base font-bold text-ink shadow-lg shadow-brand-400/30 transition-all duration-300 hover:-translate-y-1 hover:bg-brand-300 hover:shadow-xl"
+            >
+              Claim Your Free Trial
+            </a>
+          </Reveal>
+        </div>
+      </div>
+
+      {/* Contact section */}
+      <div id="contact-form" className="scroll-mt-24 bg-white py-20 sm:py-28">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <Reveal>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">Contact</p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                Let&apos;s talk about your listings
+              </h2>
+              <p className="mt-4 text-lg text-slate-600">
+                Tell us about your volume and style — we&apos;ll reply within
+                one business day with a tailored quote and a free trial offer.
+              </p>
+              <div className="mt-8 space-y-5">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="group flex items-center gap-4">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-all duration-300 group-hover:bg-brand-600 group-hover:text-white">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8}>
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 7l9 6 9-6" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">Email</span>
+                    <span className="font-semibold text-ink transition-colors group-hover:text-brand-600">{CONTACT_EMAIL}</span>
+                  </span>
+                </a>
+                <a href={`tel:${CONTACT_PHONE}`} className="group flex items-center gap-4">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-all duration-300 group-hover:bg-brand-600 group-hover:text-white">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.13.96.36 1.9.7 2.8a2 2 0 01-.45 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0122 16.9z" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">Phone</span>
+                    <span className="font-semibold text-ink transition-colors group-hover:text-brand-600">{CONTACT_PHONE}</span>
+                  </span>
+                </a>
+              </div>
+              <p className="mt-8 text-xs text-slate-400">
+                PLACEHOLDER — replace the email and phone above with real contact details.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={140}>
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-3xl border border-brand-100 bg-brand-50/60 p-7 shadow-sm sm:p-9"
+            >
+              <div className="space-y-5">
+                <div>
+                  <label htmlFor="name" className="mb-1.5 block text-sm font-semibold text-ink">Your name</label>
+                  <input id="name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Jane Cooper" className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-ink">Email address</label>
+                  <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="jane@studio.com" className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-ink">Tell us about your project</label>
+                  <textarea id="message" required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="We shoot ~40 listings a month and need photo editing + floor plans…" className={`${inputClass} resize-none`} />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full rounded-xl bg-brand-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-600/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl"
+                >
+                  Send Message
+                </button>
+                {sent && (
+                  <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+                    Opening your email app now — your message is prefilled and ready to send.
+                  </p>
+                )}
+              </div>
+            </form>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
