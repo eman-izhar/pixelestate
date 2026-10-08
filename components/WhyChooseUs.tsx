@@ -50,7 +50,7 @@ const REASONS = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="why-us" className="scroll-mt-20 bg-mist py-20 sm:py-28">
+    <section id="why-us" className="scroll-mt-20 bg-brand-900 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -62,12 +62,12 @@ export default function WhyChooseUs() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {REASONS.map((r, i) => (
             <Reveal key={r.title} delay={i * 110}>
-              <article className="group h-full rounded-2xl border border-white bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-200/60">
-                <div className="grid h-14 w-14 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-400 group-hover:text-white group-hover:shadow-md group-hover:shadow-brand-600/25">
+              <article className="group h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/40">
+                <div className="grid h-14 w-14 place-items-center rounded-xl bg-white/10 text-brand-300 transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-400 group-hover:text-white group-hover:shadow-md group-hover:shadow-brand-600/25">
                   {r.icon}
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-ink">{r.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{r.description}</p>
+                <h3 className="mt-5 text-lg font-bold text-white">{r.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{r.description}</p>
               </article>
             </Reveal>
           ))}
