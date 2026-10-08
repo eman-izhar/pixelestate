@@ -24,7 +24,7 @@ const STEPS = [
 
 export default function Process() {
   return (
-    <section id="process" className="scroll-mt-20 bg-mist py-20 sm:py-28">
+    <section id="process" className="scroll-mt-20 bg-brand-900 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -35,15 +35,15 @@ export default function Process() {
         </Reveal>
         <div className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-6">
           {/* connector line */}
-          <div aria-hidden="true" className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-brand-300 to-transparent md:block" />
+          <div aria-hidden="true" className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent md:block" />
           {STEPS.map((s, i) => (
             <Reveal key={s.num} delay={i * 140}>
               <div className="relative text-center md:px-6">
                 <div className="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-400 text-lg font-extrabold text-white shadow-lg shadow-brand-600/25 transition-transform duration-300 hover:scale-110">
                   {s.num}
                 </div>
-                <h3 className="mt-5 text-xl font-bold text-ink">{s.title}</h3>
-                <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-slate-600">{s.description}</p>
+                <h3 className="mt-5 text-xl font-bold text-white">{s.title}</h3>
+                <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-slate-300">{s.description}</p>
               </div>
             </Reveal>
           ))}

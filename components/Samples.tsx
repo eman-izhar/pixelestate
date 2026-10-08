@@ -10,7 +10,7 @@ const SAMPLES = [
 
 export default function Samples() {
   return (
-    <section id="samples" className="scroll-mt-20 bg-white py-20 sm:py-28">
+    <section id="samples" className="scroll-mt-20 bg-brand-950 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -27,7 +27,7 @@ export default function Samples() {
           ))}
         </div>
         <Reveal delay={200}>
-          <p className="mt-6 text-center text-sm text-slate-500">
+          <p className="mt-6 text-center text-sm text-slate-400">
             Illustrative samples rendered in-browser — replace with real client before/afters when available.
           </p>
         </Reveal>

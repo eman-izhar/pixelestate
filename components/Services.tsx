@@ -141,7 +141,7 @@ export default function Services() {
   const solution = SOLUTIONS[active];
 
   return (
-    <section id="services" className="scroll-mt-20 bg-white py-20 sm:py-28">
+    <section id="services" className="scroll-mt-20 bg-brand-950 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -162,7 +162,7 @@ export default function Services() {
                 className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${
                   active === i
                     ? "bg-brand-600 text-white shadow-lg shadow-brand-600/30"
-                    : "border border-brand-200 bg-white text-brand-700 hover:border-brand-400 hover:bg-brand-50"
+                    : "border border-white/15 bg-white/5 text-slate-200 hover:border-brand-400/50 hover:bg-white/10"
                 }`}
               >
                 {s.icon}
@@ -176,11 +176,11 @@ export default function Services() {
         <div key={active} className="panel-in mt-10">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
             <div>
-              <h3 className="text-2xl font-extrabold text-ink sm:text-3xl">{solution.headline}</h3>
-              <p className="mt-4 leading-relaxed text-slate-600">{solution.description}</p>
+              <h3 className="text-2xl font-extrabold text-white sm:text-3xl">{solution.headline}</h3>
+              <p className="mt-4 leading-relaxed text-slate-300">{solution.description}</p>
               <a
                 href="#contact"
-                className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-600 transition-colors hover:text-brand-700"
+                className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-400 transition-colors hover:text-brand-300"
               >
                 Start an order
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5}>
@@ -192,11 +192,11 @@ export default function Services() {
               {solution.items.map((item, i) => (
                 <li
                   key={item.title}
-                  className="panel-in rounded-2xl border border-brand-100 bg-brand-50/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:bg-white hover:shadow-lg hover:shadow-brand-100"
+                  className="panel-in rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:bg-white/[0.07] hover:shadow-lg hover:shadow-black/30"
                   style={{ animationDelay: `${i * 70}ms` }}
                 >
-                  <h4 className="font-bold text-ink">{item.title}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
+                  <h4 className="font-bold text-white">{item.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.description}</p>
                 </li>
               ))}
             </ul>

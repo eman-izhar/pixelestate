@@ -28,7 +28,7 @@ export default function Navbar() {
     <header
       id="top"
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/95 shadow-md shadow-slate-900/5 backdrop-blur" : "bg-white/80 backdrop-blur"
+        scrolled ? "bg-brand-950/95 shadow-lg shadow-black/30 backdrop-blur" : "bg-brand-950/70 backdrop-blur"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -38,7 +38,7 @@ export default function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600"
+              className="text-sm font-medium text-slate-300 transition-colors hover:text-brand-300"
             >
               {l.label}
             </a>
@@ -53,7 +53,7 @@ export default function Navbar() {
           </a>
         </div>
         <button
-          className="rounded-lg p-2 text-slate-700 lg:hidden"
+          className="rounded-lg p-2 text-slate-200 lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -68,13 +68,13 @@ export default function Navbar() {
         </button>
       </nav>
       {open && (
-        <div className="border-t border-slate-100 bg-white px-4 pb-5 pt-2 lg:hidden">
+        <div className="border-t border-white/10 bg-brand-950 px-4 pb-5 pt-2 lg:hidden">
           {LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-brand-300"
             >
               {l.label}
             </a>

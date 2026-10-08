@@ -25,7 +25,7 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="scroll-mt-20 bg-white py-20 sm:py-28">
+    <section id="testimonials" className="scroll-mt-20 bg-brand-950 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -37,7 +37,7 @@ export default function Testimonials() {
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
             <Reveal key={t.name} delay={i * 120}>
-              <figure className="flex h-full flex-col rounded-2xl border border-brand-100 bg-brand-50/50 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-brand-200 hover:bg-white hover:shadow-xl hover:shadow-brand-100">
+              <figure className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-8 transition-all duration-300 hover:-translate-y-2 hover:border-brand-400/40 hover:bg-white/[0.07] hover:shadow-xl hover:shadow-black/40">
                 <div className="flex gap-1 text-brand-400" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, s) => (
                     <svg key={s} viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
@@ -45,12 +45,12 @@ export default function Testimonials() {
                     </svg>
                   ))}
                 </div>
-                <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-slate-700">
+                <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-slate-200">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
-                <figcaption className="mt-6 border-t border-brand-100 pt-5">
-                  <p className="font-bold text-ink">{t.name}</p>
-                  <p className="text-sm text-slate-500">{t.role}</p>
+                <figcaption className="mt-6 border-t border-white/10 pt-5">
+                  <p className="font-bold text-white">{t.name}</p>
+                  <p className="text-sm text-slate-400">{t.role}</p>
                 </figcaption>
               </figure>
             </Reveal>

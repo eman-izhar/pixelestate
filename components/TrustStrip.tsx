@@ -12,10 +12,10 @@ const CLIENTS = [
 
 export default function TrustStrip() {
   return (
-    <section className="border-y border-brand-100 bg-white py-10">
+    <section className="border-y border-white/10 bg-brand-900 py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-slate-400">
+          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-slate-500">
             Trusted by photography teams worldwide
           </p>
         </Reveal>
@@ -24,7 +24,7 @@ export default function TrustStrip() {
             {CLIENTS.map((name) => (
               <span
                 key={name}
-                className="rounded-full border border-brand-100 bg-brand-50/60 px-5 py-2.5 text-sm font-semibold text-brand-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-50 hover:shadow-md hover:shadow-brand-100"
+                className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-white/10 hover:shadow-md hover:shadow-black/30"
               >
                 {name}
               </span>
