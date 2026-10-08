@@ -104,10 +104,10 @@ html {
   height: 6px;
 }
 .samples-scroll::-webkit-scrollbar-track {
-  background: #eaf2f9;
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 9999px;
 }
 .samples-scroll::-webkit-scrollbar-thumb {
-  background: #a9d1e8;
+  background: #1b5a8a;
   border-radius: 9999px;
 }

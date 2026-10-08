@@ -80,7 +80,7 @@ export default function BeforeAfter({ caption, id }: Props) {
   };
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-lg shadow-brand-900/5">
+    <figure className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-lg shadow-black/30">
       <div
         ref={trackRef}
         id={id}
@@ -136,7 +136,7 @@ export default function BeforeAfter({ caption, id }: Props) {
         </span>
       </div>
       {caption && (
-        <figcaption className="border-t border-brand-50 px-5 py-3 text-sm text-slate-600">
+        <figcaption className="border-t border-white/10 px-5 py-3 text-sm text-slate-300">
           {caption}
         </figcaption>
       )}

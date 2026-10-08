@@ -13,11 +13,11 @@ const NAV = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-slate-300">
+    <footer className="border-t border-white/10 bg-brand-950 text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <Logo dark />
+            <Logo />
             <p className="mt-5 text-sm font-medium text-brand-300">Where Quality Meets Creativity.</p>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-400">
               The professional real estate photo and video editing company —

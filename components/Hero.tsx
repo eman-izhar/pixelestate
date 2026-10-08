@@ -1,17 +1,24 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import BeforeAfter from "./BeforeAfter";
+
+const MAIN_PHOTO =
+  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1400&auto=format&fit=crop";
+const SMALL_PHOTO_1 =
+  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop";
+const SMALL_PHOTO_2 =
+  "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop";
 
 /**
- * Hero — real brand tagline + descriptor, staggered entrance animation,
- * gentle parallax on the visual only. Pure CSS/SVG imagery (works offline).
+ * Hero — photo-forward like the reference: big real-estate photography
+ * collage on the right, headline + CTAs on the left. Dark navy theme.
+ * Keeps the staggered entrance + gentle parallax on the collage.
  */
 export default function Hero() {
   const visualRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Gentle parallax on the hero visual only (subtle, rAF-throttled).
+  // Gentle parallax on the hero collage only (subtle, rAF-throttled).
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
@@ -38,35 +45,35 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white pb-20 pt-32 sm:pb-28 sm:pt-40"
+      className="relative overflow-hidden bg-gradient-to-b from-brand-900 via-brand-950 to-brand-950 pb-24 pt-32 sm:pb-32 sm:pt-40"
     >
       {/* decorative blobs — slow drift */}
-      <div aria-hidden="true" className="drift pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-100 blur-3xl" />
-      <div aria-hidden="true" className="drift pointer-events-none absolute -left-32 top-72 h-80 w-80 rounded-full bg-brand-50 blur-3xl" style={{ animationDelay: "-7s" }} />
+      <div aria-hidden="true" className="drift pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-600/20 blur-3xl" />
+      <div aria-hidden="true" className="drift pointer-events-none absolute -left-32 top-72 h-80 w-80 rounded-full bg-brand-800/40 blur-3xl" style={{ animationDelay: "-7s" }} />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
         <div>
-          <p className="hero-in inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-700 shadow-sm">
+          <p className="hero-in inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-300">
             <span className="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true" />
             The professional real estate photo and video editing company
           </p>
           <h1
-            className="hero-in mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl"
+            className="hero-in mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl"
             style={{ animationDelay: "0.12s" }}
           >
             Listing-ready media that makes buyers{" "}
-            <span className="bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent">
               stop scrolling
             </span>
           </h1>
           <p
-            className="hero-in mt-4 text-2xl font-semibold text-brand-600"
+            className="hero-in mt-4 text-2xl font-semibold text-brand-300"
             style={{ animationDelay: "0.24s" }}
           >
             Where Quality Meets Creativity.
           </p>
           <p
-            className="hero-in mt-4 max-w-xl text-lg leading-relaxed text-slate-600"
+            className="hero-in mt-4 max-w-xl text-lg leading-relaxed text-slate-300"
             style={{ animationDelay: "0.32s" }}
           >
             Pixel Estate Media turns raw property photos, videos, and floor
@@ -83,7 +90,7 @@ export default function Hero() {
             </a>
             <a
               href="#samples"
-              className="rounded-xl border-2 border-brand-200 bg-white px-8 py-3.5 text-base font-semibold text-brand-700 transition-all duration-300 hover:-translate-y-1 hover:border-brand-400 hover:bg-brand-50"
+              className="rounded-xl border border-white/20 bg-white/5 px-8 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/60 hover:bg-white/10"
             >
               View Samples
             </a>
@@ -96,45 +103,66 @@ export default function Hero() {
             ].map(([v, l]) => (
               <div key={l}>
                 <dt className="sr-only">{l}</dt>
-                <dd className="text-2xl font-extrabold text-ink">{v}</dd>
-                <dd className="mt-1 text-xs text-slate-500">{l}</dd>
+                <dd className="text-2xl font-extrabold text-white">{v}</dd>
+                <dd className="mt-1 text-xs text-slate-400">{l}</dd>
               </div>
             ))}
           </dl>
-          <p className="hero-in mt-3 text-xs text-slate-400" style={{ animationDelay: "0.56s" }}>
+          <p className="hero-in mt-3 text-xs text-slate-500" style={{ animationDelay: "0.56s" }}>
             *PLACEHOLDER stats — replace with Eman&apos;s confirmed SLA figures.
           </p>
         </div>
 
-        {/* CSS/SVG hero visual with gentle parallax */}
+        {/* Photo collage with gentle parallax */}
         <div
           ref={visualRef}
           className="hero-in relative will-change-transform"
           style={{ animationDelay: "0.3s" }}
         >
-          <div className="relative mx-auto max-w-lg overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-2xl shadow-brand-900/10 transition-transform duration-500 hover:-translate-y-1.5">
-            <RoomIllustration variant="edited" />
-            <div className="flex items-center justify-between px-5 py-4">
-              <div>
-                <p className="text-sm font-bold text-ink">Maple Street Residence</p>
-                <p className="text-xs text-slate-500">HDR blend · sky replacement · declutter</p>
-              </div>
-              <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">
-                Delivered in 18h
+          <div className="relative pb-10 pl-6 pr-2 pt-6 sm:pl-10">
+            {/* main photo */}
+            <img
+              src={MAIN_PHOTO}
+              alt="Luxury home exterior at dusk, professionally edited"
+              loading="eager"
+              className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl shadow-black/50 ring-1 ring-white/10"
+            />
+            {/* small overlapping photo — interior */}
+            <img
+              src={SMALL_PHOTO_1}
+              alt="Bright staged living room interior"
+              loading="lazy"
+              className="absolute -bottom-0 left-0 w-44 rotate-[-4deg] rounded-2xl object-cover shadow-xl shadow-black/40 ring-1 ring-white/15 sm:w-56"
+              style={{ aspectRatio: "1 / 1" }}
+            />
+            {/* small overlapping photo — twilight exterior */}
+            <img
+              src={SMALL_PHOTO_2}
+              alt="Modern villa with pool at twilight"
+              loading="lazy"
+              className="absolute -top-0 right-0 w-40 rotate-[3deg] rounded-2xl object-cover shadow-xl shadow-black/40 ring-1 ring-white/15 sm:w-52"
+              style={{ aspectRatio: "4 / 3" }}
+            />
+            {/* floating badge */}
+            <div className="absolute bottom-14 right-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink shadow-xl shadow-black/30 sm:right-8">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-600 text-white">
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" />
+                </svg>
               </span>
-            </div>
-            <div className="absolute left-4 top-4 rounded-lg bg-ink/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
-              Before → After
+              24h turnaround
             </div>
           </div>
-          <div aria-hidden="true" className="absolute -bottom-6 -right-6 -z-10 h-full w-full rounded-3xl bg-brand-100" />
         </div>
       </div>
     </section>
   );
 }
 
-/** Stylized room drawn in pure SVG (vibrant "edited" / dull "before" variants). */
+/**
+ * Stylized room drawn in pure SVG (vibrant "edited" / dull "before" variants).
+ * Kept for the BeforeAfter sliders in the Samples section.
+ */
 export function RoomIllustration({ variant }: { variant: "before" | "edited" }) {
   const edited = variant === "edited";
   const sky = edited ? "#7DD3FC" : "#B9C4D4";

@@ -16,7 +16,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="bg-white font-sans text-slate-800 antialiased">
+      <body className="bg-brand-950 font-sans text-slate-200 antialiased">
         <Navbar />
         <main>{children}</main>
         <Footer />
