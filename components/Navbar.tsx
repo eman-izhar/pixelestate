@@ -2,15 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import { SERVICE_LINKS } from "./siteLinks";
 
-const LINKS = [
-  { label: "Services", href: "#services" },
-  { label: "Why Us", href: "#why-us" },
-  { label: "Samples", href: "#samples" },
-  { label: "Process", href: "#process" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+const ANCHOR_LINKS = [
+  { label: "Why Us", href: "/#why-us" },
+  { label: "Samples", href: "/#samples" },
+  { label: "Process", href: "/#process" },
 ];
 
 export default function Navbar() {
@@ -34,7 +31,36 @@ export default function Navbar() {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
         <div className="hidden items-center gap-7 lg:flex">
-          {LINKS.map((l) => (
+          <a href="/" className="text-sm font-medium text-slate-300 transition-colors hover:text-brand-300">
+            Home
+          </a>
+          {/* Services dropdown — CSS group-hover (+ focus-within for keyboard) */}
+          <div className="group relative">
+            <button
+              type="button"
+              aria-haspopup="true"
+              className="flex items-center gap-1 text-sm font-medium text-slate-300 transition-colors hover:text-brand-300"
+            >
+              Services
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div className="invisible absolute left-1/2 top-full w-56 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-brand-950 shadow-xl shadow-black/40">
+                {SERVICE_LINKS.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className="block px-5 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-brand-300"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+          {ANCHOR_LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -43,10 +69,16 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
+          <a href="/about" className="text-sm font-medium text-slate-300 transition-colors hover:text-brand-300">
+            About
+          </a>
+          <a href="/contact" className="text-sm font-medium text-slate-300 transition-colors hover:text-brand-300">
+            Contact
+          </a>
         </div>
         <div className="hidden lg:block">
           <a
-            href="#contact"
+            href="/contact"
             className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-600/30 transition-all hover:-translate-y-0.5 hover:bg-brand-700"
           >
             Get Started
@@ -69,7 +101,25 @@ export default function Navbar() {
       </nav>
       {open && (
         <div className="border-t border-white/10 bg-brand-950 px-4 pb-5 pt-2 lg:hidden">
-          {LINKS.map((l) => (
+          <a
+            href="/"
+            onClick={() => setOpen(false)}
+            className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-brand-300"
+          >
+            Home
+          </a>
+          <p className="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Services</p>
+          {SERVICE_LINKS.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="block rounded-lg px-3 py-2.5 pl-6 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-brand-300"
+            >
+              {l.label}
+            </a>
+          ))}
+          {ANCHOR_LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -80,7 +130,21 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="#contact"
+            href="/about"
+            onClick={() => setOpen(false)}
+            className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-brand-300"
+          >
+            About
+          </a>
+          <a
+            href="/contact"
+            onClick={() => setOpen(false)}
+            className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-brand-300"
+          >
+            Contact
+          </a>
+          <a
+            href="/contact"
             onClick={() => setOpen(false)}
             className="mt-2 block rounded-lg bg-brand-600 px-3 py-2.5 text-center text-sm font-semibold text-white"
           >

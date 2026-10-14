@@ -8,6 +8,7 @@ type SubService = { title: string; description: string };
 
 type Solution = {
   tab: string;
+  href: string;
   headline: string;
   description: string;
   items: SubService[];
@@ -17,6 +18,7 @@ type Solution = {
 const SOLUTIONS: Solution[] = [
   {
     tab: "Photo Editing",
+    href: "/photo-editing",
     headline: "Listing-ready photos, every single frame",
     description:
       "Send us straight-out-of-camera shots — single exposures, brackets, or flash blends. Our editors return balanced, vibrant, true-to-life images that hold up on every portal and screen.",
@@ -48,6 +50,7 @@ const SOLUTIONS: Solution[] = [
   },
   {
     tab: "Floor Plans",
+    href: "/floor-plans",
     headline: "Plans buyers can read at a glance",
     description:
       "From a phone scan, a hand sketch, or site measurements — we draw clean, accurate, on-brand floor plans that make every listing easier to understand.",
@@ -77,6 +80,7 @@ const SOLUTIONS: Solution[] = [
   },
   {
     tab: "Video Editing",
+    href: "/video-editing",
     headline: "Property films that hold attention",
     description:
       "Your footage, cut like cinema. We edit walkthroughs and reels with pacing, color, music, and captions built for each platform — from YouTube to Instagram.",
@@ -107,6 +111,7 @@ const SOLUTIONS: Solution[] = [
   },
   {
     tab: "3D & Staging",
+    href: "/3d-staging",
     headline: "Empty rooms, fully imagined",
     description:
       "Help buyers picture themselves at home. Our designers furnish vacant spaces with photorealistic, on-trend interiors — no moving trucks required.",
@@ -178,15 +183,26 @@ export default function Services() {
             <div>
               <h3 className="text-2xl font-extrabold text-white sm:text-3xl">{solution.headline}</h3>
               <p className="mt-4 leading-relaxed text-slate-300">{solution.description}</p>
-              <a
-                href="#contact"
-                className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-400 transition-colors hover:text-brand-300"
-              >
-                Start an order
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-6">
+                <a
+                  href="/contact"
+                  className="inline-flex items-center gap-2 font-semibold text-brand-400 transition-colors hover:text-brand-300"
+                >
+                  Start an order
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+                <a
+                  href={solution.href}
+                  className="inline-flex items-center gap-2 font-semibold text-slate-200 transition-colors hover:text-brand-300"
+                >
+                  Learn more
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2">
               {solution.items.map((item, i) => (
