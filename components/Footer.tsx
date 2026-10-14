@@ -5,6 +5,7 @@ import { SERVICE_LINKS } from "./siteLinks";
 const EXPLORE = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Why Us", href: "/#why-us" },
   { label: "Samples", href: "/#samples" },
   { label: "Process", href: "/#process" },

@@ -72,6 +72,9 @@ export default function Navbar() {
           <a href="/about" className="text-sm font-medium text-slate-300 transition-colors hover:text-brand-300">
             About
           </a>
+          <a href="/pricing" className="text-sm font-medium text-slate-300 transition-colors hover:text-brand-300">
+            Pricing
+          </a>
           <a href="/contact" className="text-sm font-medium text-slate-300 transition-colors hover:text-brand-300">
             Contact
           </a>
@@ -135,6 +138,13 @@ export default function Navbar() {
             className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-brand-300"
           >
             About
+          </a>
+          <a
+            href="/pricing"
+            onClick={() => setOpen(false)}
+            className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-brand-300"
+          >
+            Pricing
           </a>
           <a
             href="/contact"
