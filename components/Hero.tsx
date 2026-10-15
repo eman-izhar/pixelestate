@@ -89,9 +89,9 @@ export default function Hero() {
 
   return (
     <section className="relative bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 pb-16 pt-28 sm:pb-20 sm:pt-32">
-      {/* Rounded-rectangle slider panel — almost full width, not full screen */}
+      {/* Rounded-rectangle slider panel — 100px margin from the sides on desktop */}
       <div
-        className="hero-in relative mx-auto max-w-[1360px] px-4 sm:px-6"
+        className="hero-in relative mx-4 sm:mx-8 lg:mx-[100px]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
