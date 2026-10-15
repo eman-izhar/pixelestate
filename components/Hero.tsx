@@ -95,7 +95,7 @@ export default function Hero() {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <div className="relative h-[85vh] min-h-[560px] overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/10 lg:h-[1080px] lg:max-h-none">
+        <div className="relative min-h-[85vh] overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/10 lg:h-[1080px] lg:min-h-[1080px]">
           {/* Slides — crossfade + Ken Burns zoom on the active slide */}
           {SLIDES.map((slide, i) => (
             <img
