@@ -123,6 +123,47 @@ html {
   }
 }
 
+/* Hero headline hover: words lift in a wave, gradient shimmers */
+.headline-group:hover .headline-word {
+  transform: translateY(-6px);
+}
+
+@keyframes headline-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.headline-shimmer {
+  background-size: 200% 200%;
+}
+
+.headline-group:hover .headline-shimmer {
+  animation: headline-shimmer 1.8s linear infinite;
+}
+
+/* Hero CTA: slow gentle flicker (glow + brightness pulse) to draw the eye */
+@keyframes cta-flicker {
+  0%,
+  100% {
+    box-shadow: 0 8px 20px rgba(27, 90, 138, 0.35);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow:
+      0 8px 32px rgba(88, 184, 216, 0.55),
+      0 0 24px rgba(88, 184, 216, 0.35);
+    filter: brightness(1.12);
+  }
+}
+
+.cta-flicker {
+  animation: cta-flicker 2.4s ease-in-out infinite;
+}
+
 /* Hero click animations: headline gradient sweep on tap */
 @keyframes headline-flash {
   0% {
@@ -203,8 +244,14 @@ html {
   .headline-flash,
   .tagline-flash,
   .stat-bounce,
-  .flip-in {
+  .flip-in,
+  .cta-flicker {
     animation: none !important;
+  }
+  .headline-group:hover .headline-word,
+  .headline-group:hover .headline-shimmer {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

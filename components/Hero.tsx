@@ -140,16 +140,24 @@ export default function Hero() {
                   setHeadlineClicks((c) => c + 1);
                 }
               }}
-              className="cursor-pointer"
+              className="headline-group cursor-pointer"
             >
               <h1
                 className="hero-in mt-6 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
                 style={{ animationDelay: "0.12s" }}
               >
-                Listing-ready media that makes buyers{" "}
+                {["Listing-ready", "media", "that", "makes", "buyers"].map((w, i) => (
+                  <span
+                    key={w}
+                    className="headline-word inline-block transition-transform duration-300"
+                    style={{ transitionDelay: `${i * 45}ms` }}
+                  >
+                    {w}{" "}
+                  </span>
+                ))}
                 <span
                   key={headlineClicks}
-                  className={`bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent ${
+                  className={`headline-shimmer bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent ${
                     headlineClicks > 0 ? "headline-flash" : ""
                   }`}
                 >
@@ -192,7 +200,7 @@ export default function Hero() {
                 className={`px-8 py-3.5 text-base font-semibold shadow-lg transition-all duration-500 ${
                   cta === "started"
                     ? "scale-110 rounded-full bg-brand-400 text-ink shadow-brand-400/40"
-                    : "rounded-xl bg-brand-600 text-white shadow-brand-600/30 hover:-translate-y-1 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30"
+                    : "cta-flicker rounded-xl bg-brand-600 text-white shadow-brand-600/30 hover:-translate-y-1 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30"
                 }`}
               >
                 {cta === "started" ? "✓ Let's go!" : "Get Started"}
