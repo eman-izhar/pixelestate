@@ -30,7 +30,7 @@ const config: Config = {
         mist: "#F4F8FB",
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-manrope)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },

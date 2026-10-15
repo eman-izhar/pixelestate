@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Pixel Estate Media — Real Estate Photo & Video Editing",
@@ -16,7 +23,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="bg-brand-950 font-sans text-slate-200 antialiased">
+      <body className={`${manrope.variable} bg-brand-950 font-sans text-slate-200 antialiased`}>
         <Navbar />
         <main>{children}</main>
         <Footer />
