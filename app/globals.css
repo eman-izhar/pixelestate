@@ -208,6 +208,30 @@ html {
   }
 }
 
+/* Photo panel entrance for the Solutions section — fade + scale, replays on tab switch */
+@keyframes panel-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.panel-zoom {
+  opacity: 0;
+  animation: panel-zoom 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-zoom {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 /* Thin scrollbar for the samples row */
 .samples-scroll::-webkit-scrollbar {
   height: 6px;

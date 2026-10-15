@@ -1,5 +1,4 @@
 import Hero from "../components/Hero";
-import TrustStrip from "../components/TrustStrip";
 import Services from "../components/Services";
 import WhyChooseUs from "../components/WhyChooseUs";
 import Samples from "../components/Samples";
@@ -13,7 +12,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TrustStrip />
       <Services />
       <WhyChooseUs />
       <Samples />

@@ -88,7 +88,7 @@ export default function Hero() {
   }, [paused, reducedMotion, index]);
 
   return (
-    <section className="relative bg-brand-950 pb-16 pt-28 sm:pb-20 sm:pt-32">
+    <section className="relative bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 pb-16 pt-28 sm:pb-20 sm:pt-32">
       {/* Rounded-rectangle slider panel — almost full width, not full screen */}
       <div
         className="hero-in relative mx-auto max-w-[1360px] px-4 sm:px-6"
