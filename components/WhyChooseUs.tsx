@@ -1,5 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
-import Reveal from "./Reveal";
 
 const REASONS = [
   {
@@ -48,29 +50,137 @@ const REASONS = [
   },
 ];
 
+/**
+ * Why section — scroll-triggered sequence:
+ * 1. Section scrolls into view → background darkens.
+ * 2. Giant full-width "WHY PIXEL ESTATE MEDIA?" in full caps covers the area.
+ * 3. It settles into a faint watermark, then the heading + cards appear.
+ * 4. Inside each card: icon pops in first, then title, then description — one by one.
+ * Reduced motion: everything is visible immediately, no sequence.
+ */
 export default function WhyChooseUs() {
+  const [entered, setEntered] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setEntered(true);
+      setSettled(true);
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setEntered(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!entered || settled) return;
+    const t = window.setTimeout(() => setSettled(true), 1500);
+    return () => window.clearTimeout(t);
+  }, [entered, settled]);
+
   return (
-    <section id="why-us" className="scroll-mt-20 bg-gradient-to-b from-brand-900 via-brand-800/40 to-brand-950 py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
+    <section
+      id="why-us"
+      ref={ref}
+      className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-brand-900 via-brand-800/40 to-brand-950 py-20 sm:py-28"
+    >
+      {/* Darkening wash that fades in as the section scrolls into view */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-0 bg-black/50 transition-opacity duration-700 ${
+          entered ? "opacity-100" : "opacity-0"
+        }`}
+      />
+
+      {/* Giant full-caps statement — covers the full area (except margins),
+          then settles into a faint watermark behind the cards */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-4 top-1/2 z-0 -translate-y-1/2 text-center transition-all duration-1000 ${
+          entered && !settled
+            ? "scale-100 opacity-100"
+            : entered
+              ? "scale-100 opacity-[0.06]"
+              : "scale-95 opacity-0"
+        }`}
+      >
+        <p className="text-[11vw] font-extrabold uppercase leading-[0.92] tracking-tight text-white sm:text-[10vw]">
+          Why Pixel
+          <br />
+          Estate Media?
+        </p>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Heading appears after the giant text settles */}
+        <div
+          className={`transition-all duration-700 ${
+            settled ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+          }`}
+          style={{ transitionDelay: "150ms" }}
+        >
           <SectionHeading
             eyebrow="Why Pixel Estate Media"
             title="An editing partner built for busy photo teams"
             subtitle="Volume without the quality drop. Deadlines without the drama. Here's how we make outsourcing feel like an in-house team."
           />
-        </Reveal>
+        </div>
+
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {REASONS.map((r, i) => (
-            <Reveal key={r.title} delay={i * 110}>
-              <article className="group h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/40">
-                <div className="grid h-14 w-14 place-items-center rounded-xl bg-white/10 text-brand-300 transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-400 group-hover:text-white group-hover:shadow-md group-hover:shadow-brand-600/25">
-                  {r.icon}
-                </div>
-                <h3 className="mt-5 text-lg font-bold text-white">{r.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">{r.description}</p>
-              </article>
-            </Reveal>
-          ))}
+          {REASONS.map((r, i) => {
+            const base = 300 + i * 170;
+            return (
+              <div
+                key={r.title}
+                className={`transition-all duration-700 ${
+                  settled ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+                }`}
+                style={{ transitionDelay: `${base}ms` }}
+              >
+                <article className="group h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/40">
+                  {/* Icon pops in first */}
+                  <div
+                    className={`grid h-14 w-14 place-items-center rounded-xl bg-white/10 text-brand-300 transition-all duration-500 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-400 group-hover:text-white group-hover:shadow-md group-hover:shadow-brand-600/25 ${
+                      settled ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                    }`}
+                    style={{ transitionDelay: `${base + 150}ms` }}
+                  >
+                    {r.icon}
+                  </div>
+                  {/* Title next */}
+                  <h3
+                    className={`mt-5 text-lg font-bold text-white transition-all duration-500 ${
+                      settled ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                    }`}
+                    style={{ transitionDelay: `${base + 300}ms` }}
+                  >
+                    {r.title}
+                  </h3>
+                  {/* Description last */}
+                  <p
+                    className={`mt-3 text-sm leading-relaxed text-slate-300 transition-all duration-500 ${
+                      settled ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                    }`}
+                    style={{ transitionDelay: `${base + 450}ms` }}
+                  >
+                    {r.description}
+                  </p>
+                </article>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
