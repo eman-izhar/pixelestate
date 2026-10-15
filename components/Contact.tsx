@@ -28,7 +28,7 @@ export default function Contact() {
   return (
     <section id="contact" className="scroll-mt-20">
       {/* Final CTA band */}
-      <div className="relative overflow-hidden bg-brand-950 py-20 sm:py-24">
+      <div className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 py-20 sm:py-24">
         <div aria-hidden="true" className="drift pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-brand-600/25 blur-3xl" />
         <div aria-hidden="true" className="drift pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-brand-400/20 blur-3xl" style={{ animationDelay: "-7s" }} />
         <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
@@ -54,7 +54,7 @@ export default function Contact() {
       </div>
 
       {/* Contact section */}
-      <div id="contact-form" className="scroll-mt-24 bg-brand-900 py-20 sm:py-28">
+      <div id="contact-form" className="scroll-mt-24 bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <Reveal>
             <div>

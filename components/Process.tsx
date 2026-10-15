@@ -24,7 +24,7 @@ const STEPS = [
 
 export default function Process() {
   return (
-    <section id="process" className="scroll-mt-20 bg-brand-900 py-20 sm:py-28">
+    <section id="process" className="scroll-mt-20 bg-gradient-to-b from-brand-900 via-brand-950 to-brand-950 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading

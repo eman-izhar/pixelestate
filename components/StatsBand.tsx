@@ -10,7 +10,7 @@ const STATS = [
 
 export default function StatsBand() {
   return (
-    <section className="relative overflow-hidden bg-brand-950 py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-16 sm:py-20">
       <div aria-hidden="true" className="drift pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-brand-600/20 blur-3xl" />
       <div aria-hidden="true" className="drift pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-brand-400/15 blur-3xl" style={{ animationDelay: "-7s" }} />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
