@@ -249,7 +249,7 @@ export default function Services() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Solutions"
+            eyebrow="What We Deliver"
             title="Every asset your listing needs, under one roof"
             subtitle="Four specialties, one quality standard — pick a tab to see exactly what each one covers."
           />
