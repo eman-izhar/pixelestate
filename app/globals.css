@@ -33,6 +33,45 @@ html {
   transform: translateY(0);
 }
 
+/* Site-wide pixel-trail cursor (fine pointers only — touch keeps native touch) */
+@media (hover: hover) and (pointer: fine) {
+  body,
+  body * {
+    cursor: none !important;
+  }
+  input,
+  textarea,
+  select,
+  [contenteditable] {
+    cursor: text !important;
+  }
+}
+
+/* Dissolving trail pixel: floats up slightly, shrinks, fades out */
+@keyframes pixel-trail-fade {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(0.2);
+  }
+}
+
+.pixel-trail-bit {
+  position: fixed;
+  pointer-events: none;
+  animation: pixel-trail-fade 0.7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-trail-bit {
+    animation: none !important;
+    display: none;
+  }
+}
+
 /* Hero entrance: gentle fade/slide, staggered via inline animation-delay */
 @keyframes hero-in {
   from {

@@ -59,13 +59,10 @@ function CountUp({ value, suffix, reducedMotion }: { value: number; suffix: stri
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [headlineClicks, setHeadlineClicks] = useState(0);
   const [cta, setCta] = useState<"started" | "samples" | null>(null);
   const [statPulse, setStatPulse] = useState<number | null>(null);
-  const [cursorVisible, setCursorVisible] = useState(false);
-  const cursorRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -78,25 +75,21 @@ export default function Hero() {
     setIndex(((i % SLIDES.length) + SLIDES.length) % SLIDES.length);
   }, []);
 
-  // Auto-advance (disabled when paused, hovered, or reduced motion).
+  // Auto-advance (disabled only for reduced motion — never pauses on hover).
   useEffect(() => {
-    if (paused || reducedMotion) return;
+    if (reducedMotion) return;
     timerRef.current = setInterval(() => {
       setIndex((i) => (i + 1) % SLIDES.length);
     }, SLIDE_MS);
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [paused, reducedMotion, index]);
+  }, [reducedMotion, index]);
 
   return (
     <section className="relative bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 pb-16 pt-28 sm:pb-20 sm:pt-32">
       {/* Rounded-rectangle slider panel — 100px margin from the sides on desktop */}
-      <div
-        className="hero-in relative mx-4 sm:mx-8 lg:mx-[100px]"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
+      <div className="hero-in relative mx-4 sm:mx-8 lg:mx-[100px]">
         <div className="relative min-h-[85vh] overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/10 lg:h-[1080px] lg:min-h-[1080px]">
           {/* Slides — crossfade + Ken Burns zoom on the active slide */}
           {SLIDES.map((slide, i) => (
@@ -142,16 +135,7 @@ export default function Hero() {
                   setHeadlineClicks((c) => c + 1);
                 }
               }}
-              onMouseMove={(e) => {
-                const badge = cursorRef.current;
-                if (badge) {
-                  badge.style.left = `${e.clientX}px`;
-                  badge.style.top = `${e.clientY}px`;
-                }
-              }}
-              onMouseEnter={() => setCursorVisible(true)}
-              onMouseLeave={() => setCursorVisible(false)}
-              className="headline-group cursor-none"
+              className="headline-group"
             >
               <h1
                 className="hero-in mt-6 max-w-4xl text-4xl font-extrabold leading-[1.12] tracking-tight text-white transition-colors duration-500 [word-spacing:0.08em] sm:text-6xl lg:text-7xl"
@@ -180,21 +164,6 @@ export default function Hero() {
               </p>
             </div>
 
-            {/* Real-estate cursor: a little house badge that follows the mouse over the headline */}
-            <div
-              ref={cursorRef}
-              aria-hidden="true"
-              className={`pointer-events-none fixed left-0 top-0 z-50 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-400 text-white shadow-xl shadow-brand-600/40 ${
-                cursorVisible ? "opacity-100" : "opacity-0"
-              }`}
-              style={{ transition: "opacity 0.2s ease, left 0.12s ease-out, top 0.12s ease-out" }}
-            >
-              <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 11.5L12 4l9 7.5" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5.5 10v9.5h13V10" />
-                <rect x="10" y="14" width="4" height="5.5" rx="0.5" />
-              </svg>
-            </div>
             <p
               className="hero-in mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg"
               style={{ animationDelay: "0.32s" }}

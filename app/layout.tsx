@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PixelCursor from "../components/PixelCursor";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -24,6 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${manrope.variable} bg-brand-950 font-sans text-slate-200 antialiased`}>
+        <PixelCursor />
         <Navbar />
         <main>{children}</main>
         <Footer />
