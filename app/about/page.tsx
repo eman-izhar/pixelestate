@@ -43,7 +43,7 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <section className="bg-brand-950 py-20 sm:py-28">
+      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <Reveal>
             <SectionHeading
@@ -71,7 +71,7 @@ export default function AboutPage() {
       <WhyChooseUs />
 
       {/* Values */}
-      <section className="bg-brand-900 py-20 sm:py-28">
+      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading

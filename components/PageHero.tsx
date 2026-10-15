@@ -17,7 +17,7 @@ export default function PageHero({
   subtitle: string;
 }) {
   return (
-    <section className="relative flex min-h-[68vh] items-center overflow-hidden bg-brand-950 pb-20 pt-32 sm:pb-24 sm:pt-40">
+    <section className="relative flex min-h-[68vh] items-center overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 pb-20 pt-32 sm:pb-24 sm:pt-40">
       <img
         src={photo}
         alt={alt}

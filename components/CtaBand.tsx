@@ -15,7 +15,7 @@ export default function CtaBand({
   ctaHref?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-brand-950 py-20 sm:py-24">
+    <section className="relative overflow-hidden bg-gradient-to-b from-brand-900 via-brand-950 to-brand-900 py-20 sm:py-24">
       <div aria-hidden="true" className="drift pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-brand-600/25 blur-3xl" />
       <div aria-hidden="true" className="drift pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-brand-400/20 blur-3xl" style={{ animationDelay: "-7s" }} />
       <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">

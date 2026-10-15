@@ -127,12 +127,12 @@ export default function PricingPage() {
         title="Simple pricing, no surprises."
         subtitle="Clear per-order rates for every service — no subscriptions required, no hidden fees. You only pay for what you order."
       />
-      <p className="bg-brand-950 pb-2 pt-4 text-center text-xs text-slate-500">
+      <p className="bg-gradient-to-b from-brand-950 to-brand-900 pb-2 pt-4 text-center text-xs text-slate-500">
         PLACEHOLDER pricing — confirm your real rates and I&apos;ll update them.
       </p>
 
       {/* Photo editing plans */}
-      <section className="bg-brand-950 py-20 sm:py-24">
+      <section className="bg-gradient-to-b from-brand-900 via-brand-950 to-brand-950 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -192,7 +192,7 @@ export default function PricingPage() {
       </section>
 
       {/* Other services */}
-      <section className="bg-brand-900 py-20 sm:py-24">
+      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -219,7 +219,7 @@ export default function PricingPage() {
       </section>
 
       {/* Every order includes */}
-      <section className="bg-brand-950 py-16 sm:py-20">
+      <section className="bg-gradient-to-b from-brand-900 via-brand-950 to-brand-950 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <h2 className="text-center text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
@@ -242,7 +242,7 @@ export default function PricingPage() {
       </section>
 
       {/* Pricing FAQ */}
-      <section className="bg-brand-900 py-20 sm:py-24">
+      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading

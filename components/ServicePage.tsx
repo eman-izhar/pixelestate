@@ -65,7 +65,7 @@ export default function ServicePage({ data }: { data: ServicePageData }) {
       <PageHero {...data.hero} />
 
       {/* Intro */}
-      <section className="bg-brand-950 py-20 sm:py-28">
+      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <Reveal>
             <SectionHeading eyebrow="What we do" title={data.intro.heading} />
@@ -79,7 +79,7 @@ export default function ServicePage({ data }: { data: ServicePageData }) {
       </section>
 
       {/* Sub-services */}
-      <section className="bg-brand-900 py-20 sm:py-28">
+      <section className="bg-gradient-to-b from-brand-900 via-brand-950 to-brand-950 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -102,7 +102,7 @@ export default function ServicePage({ data }: { data: ServicePageData }) {
       </section>
 
       {/* Why it matters */}
-      <section className="bg-brand-950 py-20 sm:py-28">
+      <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <Reveal>
             <div>
@@ -132,7 +132,7 @@ export default function ServicePage({ data }: { data: ServicePageData }) {
       </section>
 
       {/* FAQs */}
-      <section className="bg-brand-900 py-20 sm:py-28">
+      <section className="bg-gradient-to-b from-brand-900 via-brand-950 to-brand-900 py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading eyebrow="FAQ" title="Questions, answered" />
