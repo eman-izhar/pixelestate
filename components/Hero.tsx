@@ -1,91 +1,305 @@
 "use client";
 
-const BG_PHOTO =
-  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2400&auto=format&fit=crop";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Hero — full-bleed real-estate photo with the text layered on top.
- * Dark navy gradient overlay keeps the copy readable over the image.
+ * Hero — rounded-rectangle image slider (almost full width, not full screen).
+ * Auto-advancing slides with crossfade + slow Ken Burns zoom, arrows, dots
+ * with an animated progress bar, and the headline layered on top.
+ * Pauses on hover; respects prefers-reduced-motion.
  */
-export default function Hero() {
-  return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-brand-950 pb-24 pt-32 sm:pb-32 sm:pt-40">
-      {/* full-bleed real-estate photo */}
-      <img
-        src={BG_PHOTO}
-        alt="Luxury home exterior at dusk, professionally edited"
-        loading="eager"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      {/* dark overlay so the text stays readable over the photo */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-brand-950/85 via-brand-950/60 to-brand-950"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-brand-950/70 via-brand-950/20 to-brand-950/40"
-      />
+const SLIDES = [
+  {
+    src: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1600&auto=format&fit=crop",
+    alt: "Luxury home exterior at dusk, professionally edited",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop",
+    alt: "Bright staged living room interior",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600&auto=format&fit=crop",
+    alt: "Modern villa with pool at twilight",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop",
+    alt: "Staged interior with designer furniture",
+  },
+];
 
-      <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <p className="hero-in inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-200 backdrop-blur-sm">
-          <span className="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true" />
-          The professional real estate photo and video editing company
-        </p>
-        <h1
-          className="hero-in mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
-          style={{ animationDelay: "0.12s" }}
-        >
-          Listing-ready media that makes buyers{" "}
-          <span className="bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent">
-            stop scrolling
-          </span>
-        </h1>
-        <p
-          className="hero-in mt-5 text-2xl font-semibold text-brand-300"
-          style={{ animationDelay: "0.24s" }}
-        >
-          Where Quality Meets Creativity.
-        </p>
-        <p
-          className="hero-in mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-200"
-          style={{ animationDelay: "0.32s" }}
-        >
-          Pixel Estate Media turns raw property photos, videos, and floor
-          plans into polished, market-ready assets. Expert human editors, a
-          quality promise on every order, and turnaround fast enough to keep
-          your listings moving.
-        </p>
-        <div className="hero-in mt-9 flex flex-wrap justify-center gap-4" style={{ animationDelay: "0.42s" }}>
-          <a
-            href="#contact"
-            className="rounded-xl bg-brand-600 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-600/30 transition-all duration-300 hover:-translate-y-1 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30"
-          >
-            Get Started
-          </a>
-          <a
-            href="#samples"
-            className="rounded-xl border border-white/30 bg-white/10 px-8 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/60 hover:bg-white/20"
-          >
-            View Samples
-          </a>
-        </div>
-        <dl className="hero-in mx-auto mt-12 grid max-w-md grid-cols-3 gap-6" style={{ animationDelay: "0.52s" }}>
-          {[
-            ["24h", "Standard turnaround"],
-            ["Free", "Revision rounds*"],
-            ["100%", "Quality-checked"],
-          ].map(([v, l]) => (
-            <div key={l}>
-              <dt className="sr-only">{l}</dt>
-              <dd className="text-2xl font-extrabold text-white">{v}</dd>
-              <dd className="mt-1 text-xs text-slate-300">{l}</dd>
-            </div>
+const SLIDE_MS = 5000;
+
+/** Animated count-up for the hero stats (0 → value, eased). */
+function CountUp({ value, suffix, reducedMotion }: { value: number; suffix: string; reducedMotion: boolean }) {
+  const [display, setDisplay] = useState(reducedMotion ? value : 0);
+  useEffect(() => {
+    if (reducedMotion) {
+      setDisplay(value);
+      return;
+    }
+    let raf = 0;
+    const start = performance.now();
+    const dur = 1400;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setDisplay(Math.round(eased * value));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value, reducedMotion]);
+  return (
+    <>
+      {display}
+      {suffix}
+    </>
+  );
+}
+
+export default function Hero() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [headlineClicks, setHeadlineClicks] = useState(0);
+  const [cta, setCta] = useState<"started" | "samples" | null>(null);
+  const [statPulse, setStatPulse] = useState<number | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    setReducedMotion(
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }, []);
+
+  const goTo = useCallback((i: number) => {
+    setIndex(((i % SLIDES.length) + SLIDES.length) % SLIDES.length);
+  }, []);
+
+  // Auto-advance (disabled when paused, hovered, or reduced motion).
+  useEffect(() => {
+    if (paused || reducedMotion) return;
+    timerRef.current = setInterval(() => {
+      setIndex((i) => (i + 1) % SLIDES.length);
+    }, SLIDE_MS);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [paused, reducedMotion, index]);
+
+  return (
+    <section className="relative bg-brand-950 pb-16 pt-28 sm:pb-20 sm:pt-32">
+      {/* Rounded-rectangle slider panel — almost full width, not full screen */}
+      <div
+        className="hero-in relative mx-auto max-w-[1360px] px-4 sm:px-6"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        <div className="relative h-[78vh] max-h-[720px] min-h-[540px] overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/10">
+          {/* Slides — crossfade + Ken Burns zoom on the active slide */}
+          {SLIDES.map((slide, i) => (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : undefined}
+              aria-hidden={i !== index}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ease-out ${
+                i === index ? "z-10 opacity-100" : "z-0 opacity-0"
+              } ${i === index && !reducedMotion ? "kenburns" : ""}`}
+            />
           ))}
-        </dl>
-        <p className="hero-in mt-3 text-xs text-slate-400" style={{ animationDelay: "0.56s" }}>
-          *PLACEHOLDER stats — replace with Eman&apos;s confirmed SLA figures.
-        </p>
+
+          {/* Dark overlay so the text stays readable over every photo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-brand-950/80 via-brand-950/45 to-brand-950/85"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-brand-950/60 via-transparent to-brand-950/50"
+          />
+
+          {/* Text layered on top of the slider */}
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center px-4 text-center sm:px-6">
+            <p className="hero-in inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-200 backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true" />
+              The professional real estate photo and video editing company
+            </p>
+            {/* Clickable headline — tap it and the text flashes through color */}
+            <div
+              role="button"
+              tabIndex={0}
+              title="Tap the headline for a little sparkle"
+              aria-label="Headline — tap to animate"
+              onClick={() => setHeadlineClicks((c) => c + 1)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setHeadlineClicks((c) => c + 1);
+                }
+              }}
+              className="cursor-pointer"
+            >
+              <h1
+                className="hero-in mt-6 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
+                style={{ animationDelay: "0.12s" }}
+              >
+                Listing-ready media that makes buyers{" "}
+                <span
+                  key={headlineClicks}
+                  className={`bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent ${
+                    headlineClicks > 0 ? "headline-flash" : ""
+                  }`}
+                >
+                  stop scrolling
+                </span>
+              </h1>
+              <p
+                className="hero-in mt-5 text-xl font-semibold text-brand-300 sm:text-2xl"
+                style={{ animationDelay: "0.24s" }}
+              >
+                <span
+                  key={`tag-${headlineClicks}`}
+                  className={headlineClicks > 0 ? "tagline-flash" : ""}
+                >
+                  Where Quality Meets Creativity.
+                </span>
+              </p>
+            </div>
+            <p
+              className="hero-in mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg"
+              style={{ animationDelay: "0.32s" }}
+            >
+              Pixel Estate Media turns raw property photos, videos, and floor
+              plans into polished, market-ready assets. Expert human editors, a
+              quality promise on every order, and turnaround fast enough to keep
+              your listings moving.
+            </p>
+            {/* Morphing CTAs — on click they grow, turn pill-shaped, swap text, then scroll */}
+            <div className="hero-in mt-9 flex flex-wrap justify-center gap-4" style={{ animationDelay: "0.42s" }}>
+              <button
+                type="button"
+                onClick={() => {
+                  if (cta) return;
+                  setCta("started");
+                  window.setTimeout(() => {
+                    document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+                    window.setTimeout(() => setCta(null), 700);
+                  }, 850);
+                }}
+                className={`px-8 py-3.5 text-base font-semibold shadow-lg transition-all duration-500 ${
+                  cta === "started"
+                    ? "scale-110 rounded-full bg-brand-400 text-ink shadow-brand-400/40"
+                    : "rounded-xl bg-brand-600 text-white shadow-brand-600/30 hover:-translate-y-1 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30"
+                }`}
+              >
+                {cta === "started" ? "✓ Let's go!" : "Get Started"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (cta) return;
+                  setCta("samples");
+                  window.setTimeout(() => {
+                    document.querySelector("#samples")?.scrollIntoView({ behavior: "smooth" });
+                    window.setTimeout(() => setCta(null), 700);
+                  }, 850);
+                }}
+                className={`border px-8 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all duration-500 ${
+                  cta === "samples"
+                    ? "scale-110 rounded-full border-brand-300 bg-brand-400/90 text-ink"
+                    : "rounded-xl border-white/30 bg-white/10 hover:-translate-y-1 hover:border-brand-400/60 hover:bg-white/20"
+                }`}
+              >
+                {cta === "samples" ? "✓ See the magic" : "View Samples"}
+              </button>
+            </div>
+            {/* Animated stats — count-up on load, lift on hover, bounce on tap */}
+            <dl className="hero-in mx-auto mt-10 grid max-w-md grid-cols-3 gap-6" style={{ animationDelay: "0.52s" }}>
+              {[
+                { label: "Standard turnaround", count: 24, suffix: "h", free: false },
+                { label: "Revision rounds*", count: null, suffix: "", free: true },
+                { label: "Quality-checked", count: 100, suffix: "%", free: false },
+              ].map((s, i) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  onClick={() => {
+                    setStatPulse(i);
+                    window.setTimeout(() => setStatPulse(null), 650);
+                  }}
+                  className="group cursor-pointer rounded-2xl px-2 py-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white/5"
+                  aria-label={`${s.label} — tap to animate`}
+                >
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd
+                    className={`text-2xl font-extrabold text-white transition-colors duration-300 group-hover:text-brand-300 ${
+                      statPulse === i ? "stat-bounce" : ""
+                    }`}
+                  >
+                    {s.free ? (
+                      <span className="flip-in">Free</span>
+                    ) : (
+                      <CountUp value={s.count ?? 0} suffix={s.suffix} reducedMotion={reducedMotion} />
+                    )}
+                  </dd>
+                  <dd className="mt-1 text-xs text-slate-300">{s.label}</dd>
+                </button>
+              ))}
+            </dl>
+            <p className="hero-in mt-3 text-xs text-slate-400" style={{ animationDelay: "0.56s" }}>
+              *PLACEHOLDER stats — replace with Eman&apos;s confirmed SLA figures.
+            </p>
+          </div>
+
+          {/* Prev / next arrows */}
+          <button
+            type="button"
+            aria-label="Previous slide"
+            onClick={() => goTo(index - 1)}
+            className="absolute left-4 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:left-6"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-label="Next slide"
+            onClick={() => goTo(index + 1)}
+            className="absolute right-4 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:right-6"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          {/* Dots with animated progress on the active one */}
+          <div className="absolute bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2">
+            {SLIDES.map((slide, i) => (
+              <button
+                key={slide.src}
+                type="button"
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === index}
+                onClick={() => goTo(i)}
+                className={`relative h-2 overflow-hidden rounded-full transition-all duration-500 ${
+                  i === index ? "w-10 bg-white/30" : "w-2 bg-white/50 hover:bg-white/80"
+                }`}
+              >
+                {i === index && !reducedMotion && (
+                  <span
+                    key={index}
+                    className="absolute inset-y-0 left-0 rounded-full bg-brand-400"
+                    style={{ animation: `slide-progress ${SLIDE_MS}ms linear forwards` }}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

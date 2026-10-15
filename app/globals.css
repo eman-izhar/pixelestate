@@ -99,6 +99,115 @@ html {
   }
 }
 
+/* Hero slider: slow Ken Burns zoom on the active slide */
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.kenburns {
+  animation: kenburns 7s ease-out forwards;
+}
+
+/* Hero slider: progress fill inside the active dot */
+@keyframes slide-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Hero click animations: headline gradient sweep on tap */
+@keyframes headline-flash {
+  0% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: hue-rotate(70deg) brightness(1.35);
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg) brightness(1);
+  }
+}
+
+.headline-flash {
+  background-size: 200% 200%;
+  animation: headline-flash 1.2s ease-in-out;
+}
+
+@keyframes tagline-flash {
+  0% {
+    color: #a9d1e8;
+    transform: scale(1);
+  }
+  50% {
+    color: #58b8d8;
+    transform: scale(1.06);
+  }
+  100% {
+    color: #a9d1e8;
+    transform: scale(1);
+  }
+}
+
+.tagline-flash {
+  display: inline-block;
+  animation: tagline-flash 1s ease-in-out;
+}
+
+/* Hero stats: bounce on tap */
+@keyframes stat-bounce {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.3) translateY(-4px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.stat-bounce {
+  animation: stat-bounce 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hero stats: "Free" flips in on load */
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    transform: rotateX(90deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0);
+  }
+}
+
+.flip-in {
+  display: inline-block;
+  animation: flip-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline-flash,
+  .tagline-flash,
+  .stat-bounce,
+  .flip-in {
+    animation: none !important;
+  }
+}
+
 /* Thin scrollbar for the samples row */
 .samples-scroll::-webkit-scrollbar {
   height: 6px;
