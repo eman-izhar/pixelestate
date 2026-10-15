@@ -123,26 +123,18 @@ html {
   }
 }
 
-/* Hero headline hover: words lift in a wave, gradient shimmers */
-.headline-group:hover .headline-word {
-  transform: translateY(-6px);
-}
-
-@keyframes headline-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
+/* Hero headline hover: smooth color shift (no jumping words) */
+.headline-group:hover h1 {
+  color: #d3e6f3;
 }
 
 .headline-shimmer {
   background-size: 200% 200%;
+  transition: filter 0.5s ease;
 }
 
 .headline-group:hover .headline-shimmer {
-  animation: headline-shimmer 1.8s linear infinite;
+  filter: hue-rotate(45deg) brightness(1.15);
 }
 
 /* Hero CTA: slow gentle flicker (glow + brightness pulse) to draw the eye */
@@ -248,10 +240,8 @@ html {
   .cta-flicker {
     animation: none !important;
   }
-  .headline-group:hover .headline-word,
   .headline-group:hover .headline-shimmer {
-    animation: none !important;
-    transform: none !important;
+    filter: none !important;
   }
 }
 

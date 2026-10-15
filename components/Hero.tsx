@@ -64,6 +64,8 @@ export default function Hero() {
   const [headlineClicks, setHeadlineClicks] = useState(0);
   const [cta, setCta] = useState<"started" | "samples" | null>(null);
   const [statPulse, setStatPulse] = useState<number | null>(null);
+  const [cursorVisible, setCursorVisible] = useState(false);
+  const cursorRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -140,21 +142,22 @@ export default function Hero() {
                   setHeadlineClicks((c) => c + 1);
                 }
               }}
-              className="headline-group cursor-pointer"
+              onMouseMove={(e) => {
+                const badge = cursorRef.current;
+                if (badge) {
+                  badge.style.left = `${e.clientX}px`;
+                  badge.style.top = `${e.clientY}px`;
+                }
+              }}
+              onMouseEnter={() => setCursorVisible(true)}
+              onMouseLeave={() => setCursorVisible(false)}
+              className="headline-group cursor-none"
             >
               <h1
-                className="hero-in mt-6 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
+                className="hero-in mt-6 max-w-4xl text-4xl font-extrabold leading-[1.12] tracking-tight text-white transition-colors duration-500 [word-spacing:0.08em] sm:text-6xl lg:text-7xl"
                 style={{ animationDelay: "0.12s" }}
               >
-                {["Listing-ready", "media", "that", "makes", "buyers"].map((w, i) => (
-                  <span
-                    key={w}
-                    className="headline-word inline-block transition-transform duration-300"
-                    style={{ transitionDelay: `${i * 45}ms` }}
-                  >
-                    {w}{" "}
-                  </span>
-                ))}
+                Listing-ready media that makes buyers{" "}
                 <span
                   key={headlineClicks}
                   className={`headline-shimmer bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent ${
@@ -175,6 +178,22 @@ export default function Hero() {
                   Where Quality Meets Creativity.
                 </span>
               </p>
+            </div>
+
+            {/* Real-estate cursor: a little house badge that follows the mouse over the headline */}
+            <div
+              ref={cursorRef}
+              aria-hidden="true"
+              className={`pointer-events-none fixed left-0 top-0 z-50 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-400 text-white shadow-xl shadow-brand-600/40 ${
+                cursorVisible ? "opacity-100" : "opacity-0"
+              }`}
+              style={{ transition: "opacity 0.2s ease, left 0.12s ease-out, top 0.12s ease-out" }}
+            >
+              <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 11.5L12 4l9 7.5" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5.5 10v9.5h13V10" />
+                <rect x="10" y="14" width="4" height="5.5" rx="0.5" />
+              </svg>
             </div>
             <p
               className="hero-in mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg"
