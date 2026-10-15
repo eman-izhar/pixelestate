@@ -116,8 +116,9 @@ export default function Hero() {
             className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-brand-950/60 via-transparent to-brand-950/50"
           />
 
-          {/* Text layered on top of the slider */}
-          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center px-4 text-center sm:px-6">
+          {/* Text layered on top of the slider — in normal flow so the panel
+              grows to fit content on mobile (nothing gets clipped) */}
+          <div className="relative z-30 flex min-h-[85vh] flex-col items-center justify-center px-6 pb-24 pt-16 text-center sm:px-6 lg:min-h-[1080px]">
             <p className="hero-in inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-200 backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true" />
               The professional real estate photo and video editing company
@@ -165,7 +166,13 @@ export default function Hero() {
             </div>
 
             <p
-              className="hero-in mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg"
+              className="hero-in mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:hidden"
+              style={{ animationDelay: "0.32s" }}
+            >
+              Pixel Estate Media turns raw photos, videos, and floor plans into polished, market-ready assets.
+            </p>
+            <p
+              className="hero-in mx-auto mt-4 hidden max-w-2xl text-base leading-relaxed text-slate-200 sm:block sm:text-lg"
               style={{ animationDelay: "0.32s" }}
             >
               Pixel Estate Media turns raw property photos, videos, and floor
@@ -255,7 +262,7 @@ export default function Hero() {
             type="button"
             aria-label="Previous slide"
             onClick={() => goTo(index - 1)}
-            className="absolute left-4 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:left-6"
+            className="absolute left-4 top-1/2 z-40 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:left-6 sm:grid"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -265,7 +272,7 @@ export default function Hero() {
             type="button"
             aria-label="Next slide"
             onClick={() => goTo(index + 1)}
-            className="absolute right-4 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:right-6"
+            className="absolute right-4 top-1/2 z-40 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:right-6 sm:grid"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
