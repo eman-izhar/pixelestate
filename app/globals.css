@@ -33,6 +33,28 @@ html {
   transform: translateY(0);
 }
 
+/* Why cards: 3D flip-up entrance, one by one */
+@keyframes why-card-in {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(55deg) translateY(50px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+.why-card-in {
+  animation: why-card-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card-in {
+    animation: none !important;
+  }
+}
+
 /* Site-wide pixel-trail cursor (fine pointers only — touch keeps native touch) */
 @media (hover: hover) and (pointer: fine) {
   body,

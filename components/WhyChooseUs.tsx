@@ -96,19 +96,20 @@ export default function WhyChooseUs() {
       ref={ref}
       className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-brand-900 via-brand-800/40 to-brand-950 py-20 sm:py-28"
     >
-      {/* Darkening wash that fades in as the section scrolls into view */}
+      {/* Fully dark wash while the giant text is on screen, fades back after */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-0 bg-black/50 transition-opacity duration-700 ${
-          entered ? "opacity-100" : "opacity-0"
+        className={`pointer-events-none absolute inset-0 z-0 bg-[#010409] transition-opacity duration-800 ${
+          entered && !settled ? "opacity-100" : "opacity-0"
         }`}
       />
 
-      {/* Giant full-caps statement — covers the full area (except margins),
-          then settles into a faint watermark behind the cards */}
+      {/* Giant full-caps statement — as big as possible while staying strictly
+          inside the margins (3 lines, 12vw, no overflow), then settles into
+          a faint watermark behind the cards */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-4 top-1/2 z-0 -translate-y-1/2 text-center transition-all duration-1000 ${
+        className={`pointer-events-none absolute inset-x-4 top-1/2 z-0 -translate-y-1/2 whitespace-nowrap text-center transition-all duration-1000 ${
           entered && !settled
             ? "scale-100 opacity-100"
             : entered
@@ -116,10 +117,12 @@ export default function WhyChooseUs() {
               : "scale-95 opacity-0"
         }`}
       >
-        <p className="text-[11vw] font-extrabold uppercase leading-[0.92] tracking-tight text-white sm:text-[10vw]">
-          Why Pixel
+        <p className="text-[12vw] font-extrabold uppercase leading-[0.92] tracking-tight text-white">
+          Why
           <br />
-          Estate Media?
+          Pixel Estate
+          <br />
+          Media?
         </p>
       </div>
 
@@ -140,22 +143,21 @@ export default function WhyChooseUs() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {REASONS.map((r, i) => {
-            const base = 300 + i * 170;
+            const base = 300 + i * 180;
             return (
-              <div
-                key={r.title}
-                className={`transition-all duration-700 ${
-                  settled ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-                }`}
-                style={{ transitionDelay: `${base}ms` }}
-              >
-                <article className="group h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/40">
+              <div key={r.title}>
+                <article
+                  className={`group h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/40 ${
+                    settled ? "why-card-in" : "opacity-0"
+                  }`}
+                  style={settled ? { animationDelay: `${base}ms` } : undefined}
+                >
                   {/* Icon pops in first */}
                   <div
                     className={`grid h-14 w-14 place-items-center rounded-xl bg-white/10 text-brand-300 transition-all duration-500 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-400 group-hover:text-white group-hover:shadow-md group-hover:shadow-brand-600/25 ${
                       settled ? "scale-100 opacity-100" : "scale-0 opacity-0"
                     }`}
-                    style={{ transitionDelay: `${base + 150}ms` }}
+                    style={{ transitionDelay: `${base + 250}ms` }}
                   >
                     {r.icon}
                   </div>
@@ -164,7 +166,7 @@ export default function WhyChooseUs() {
                     className={`mt-5 text-lg font-bold text-white transition-all duration-500 ${
                       settled ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
                     }`}
-                    style={{ transitionDelay: `${base + 300}ms` }}
+                    style={{ transitionDelay: `${base + 400}ms` }}
                   >
                     {r.title}
                   </h3>
@@ -173,7 +175,7 @@ export default function WhyChooseUs() {
                     className={`mt-3 text-sm leading-relaxed text-slate-300 transition-all duration-500 ${
                       settled ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
                     }`}
-                    style={{ transitionDelay: `${base + 450}ms` }}
+                    style={{ transitionDelay: `${base + 550}ms` }}
                   >
                     {r.description}
                   </p>
