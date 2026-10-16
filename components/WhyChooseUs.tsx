@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import SectionHeading from "./SectionHeading";
 
 const REASONS = [
   {
@@ -51,139 +50,174 @@ const REASONS = [
 ];
 
 /**
- * Why section — scroll-triggered sequence:
- * 1. Section scrolls into view → background darkens.
- * 2. Giant full-width "WHY PIXEL ESTATE MEDIA?" in full caps covers the area.
- * 3. It settles into a faint watermark, then the heading + cards appear.
- * 4. Inside each card: icon pops in first, then title, then description — one by one.
- * Reduced motion: everything is visible immediately, no sequence.
+ * Why section — pinned + scroll-driven (approved from the artifact preview):
+ * 1. Giant "WHY PIXEL ESTATE MEDIA?" appears first, huge, inside the margins.
+ * 2. The section stays pinned (sticky viewport) while the user scrolls through it.
+ * 3. The heading settles smaller at the top and STAYS visible the whole time.
+ * 4. Cards appear one by one, scrubbed by scroll progress, with a 3D flip-up;
+ *    inside each card: icon first, then title, then description.
+ * 5. Once all cards are in, the section releases and the page scrolls on.
+ * Reduced motion: plain static section, everything visible immediately.
  */
 export default function WhyChooseUs() {
-  const [entered, setEntered] = useState(false);
-  const [settled, setSettled] = useState(false);
   const ref = useRef<HTMLElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setEntered(true);
-      setSettled(true);
+      setReduced(true);
       return;
     }
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setEntered(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const total = el.offsetHeight - window.innerHeight;
+      const p =
+        total > 0
+          ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total))
+          : 1;
+      setProgress(p);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
-  useEffect(() => {
-    if (!entered || settled) return;
-    const t = window.setTimeout(() => setSettled(true), 1500);
-    return () => window.clearTimeout(t);
-  }, [entered, settled]);
+  // Heading: full size at progress 0, settles to 65% by progress 0.2, stays.
+  const headT = reduced ? 1 : Math.min(1, progress / 0.2);
+  const headScale = 1 - 0.35 * headT;
+
+  // Card i reveals across [0.2 + i*0.2, +0.15], one by one.
+  const cardP = (i: number) => {
+    if (reduced) return 1;
+    const start = 0.2 + i * 0.2;
+    return Math.min(1, Math.max(0, (progress - start) / 0.15));
+  };
+
+  const revealed = REASONS.filter((_, i) => cardP(i) >= 1).length;
 
   return (
     <section
       id="why-us"
       ref={ref}
-      className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-brand-900 via-brand-800/40 to-brand-950 py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden bg-[#010409]"
+      style={reduced ? undefined : { height: "320vh" }}
     >
-      {/* Fully dark wash while the giant text is on screen, fades back after */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-0 bg-[#010409] transition-opacity duration-800 ${
-          entered && !settled ? "opacity-100" : "opacity-0"
-        }`}
-      />
+      {/* Screen-reader heading (the giant text is decorative) */}
+      <h2 className="sr-only">
+        Why Pixel Estate Media — An editing partner built for busy photo teams
+      </h2>
 
-      {/* Giant full-caps statement — as big as possible while staying strictly
-          inside the margins (3 lines, 12vw, no overflow), then settles into
-          a faint watermark behind the cards */}
       <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-4 top-1/2 z-0 -translate-y-1/2 whitespace-nowrap text-center transition-all duration-1000 ${
-          entered && !settled
-            ? "scale-100 opacity-100"
-            : entered
-              ? "scale-100 opacity-[0.06]"
-              : "scale-95 opacity-0"
-        }`}
+        className={
+          reduced
+            ? "relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
+            : "sticky top-0 flex h-svh flex-col justify-center overflow-hidden"
+        }
       >
-        <p className="text-[12vw] font-extrabold uppercase leading-[0.92] tracking-tight text-white">
-          Why
-          <br />
-          Pixel Estate
-          <br />
-          Media?
-        </p>
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Heading appears after the giant text settles */}
+        {/* Pinned giant heading — always visible, settles smaller on scroll */}
         <div
-          className={`transition-all duration-700 ${
-            settled ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-          }`}
-          style={{ transitionDelay: "150ms" }}
+          aria-hidden="true"
+          className="w-full px-4 text-center"
+          style={{
+            transform: `scale(${headScale})`,
+            transformOrigin: "top center",
+          }}
         >
-          <SectionHeading
-            eyebrow="Why Pixel Estate Media"
-            title="An editing partner built for busy photo teams"
-            subtitle="Volume without the quality drop. Deadlines without the drama. Here's how we make outsourcing feel like an in-house team."
-          />
+          <p className="text-[12vw] font-extrabold uppercase leading-[0.92] tracking-tight text-white">
+            Why
+            <br />
+            Pixel Estate
+            <br />
+            Media?
+          </p>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Supporting line */}
+        <p className="mx-auto mt-4 max-w-2xl px-4 text-center text-sm leading-relaxed text-slate-300 sm:mt-6 sm:text-base">
+          Volume without the quality drop. Deadlines without the drama.
+          Here&apos;s how we make outsourcing feel like an in-house team.
+        </p>
+
+        {/* Cards — one by one, 3D flip-up scrubbed by scroll */}
+        <div className="mx-auto mt-6 grid w-full max-w-7xl grid-cols-2 gap-3 px-4 sm:mt-10 sm:gap-6 sm:px-6 lg:grid-cols-4 lg:px-8">
           {REASONS.map((r, i) => {
-            const base = 300 + i * 180;
+            const p = cardP(i);
+            const iconP = Math.min(1, Math.max(0, (p - 0.1) / 0.5));
+            const titleP = Math.min(1, Math.max(0, (p - 0.3) / 0.5));
+            const descP = Math.min(1, Math.max(0, (p - 0.5) / 0.5));
             return (
-              <div key={r.title}>
-                <article
-                  className={`group h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/40 ${
-                    settled ? "why-card-in" : "opacity-0"
-                  }`}
-                  style={settled ? { animationDelay: `${base}ms` } : undefined}
+              <article
+                key={r.title}
+                className="group h-full rounded-2xl border border-white/10 bg-white/[0.04] p-4 shadow-sm transition-colors duration-300 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/40 sm:p-7"
+                style={{
+                  opacity: p,
+                  transform: `perspective(1000px) rotateX(${(1 - p) * 55}deg) translateY(${(1 - p) * 50}px) scale(${0.94 + 0.06 * p})`,
+                  visibility: p <= 0 ? "hidden" : "visible",
+                }}
+              >
+                {/* Icon first */}
+                <div
+                  className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-brand-300 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-400 group-hover:text-white group-hover:shadow-md group-hover:shadow-brand-600/25 sm:h-14 sm:w-14"
+                  style={{
+                    opacity: iconP,
+                    transform: `scale(${0.5 + 0.5 * iconP})`,
+                  }}
                 >
-                  {/* Icon pops in first */}
-                  <div
-                    className={`grid h-14 w-14 place-items-center rounded-xl bg-white/10 text-brand-300 transition-all duration-500 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-400 group-hover:text-white group-hover:shadow-md group-hover:shadow-brand-600/25 ${
-                      settled ? "scale-100 opacity-100" : "scale-0 opacity-0"
-                    }`}
-                    style={{ transitionDelay: `${base + 250}ms` }}
-                  >
-                    {r.icon}
-                  </div>
-                  {/* Title next */}
-                  <h3
-                    className={`mt-5 text-lg font-bold text-white transition-all duration-500 ${
-                      settled ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-                    }`}
-                    style={{ transitionDelay: `${base + 400}ms` }}
-                  >
-                    {r.title}
-                  </h3>
-                  {/* Description last */}
-                  <p
-                    className={`mt-3 text-sm leading-relaxed text-slate-300 transition-all duration-500 ${
-                      settled ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-                    }`}
-                    style={{ transitionDelay: `${base + 550}ms` }}
-                  >
-                    {r.description}
-                  </p>
-                </article>
-              </div>
+                  {r.icon}
+                </div>
+                {/* Title next */}
+                <h3
+                  className="mt-3 text-sm font-bold text-white sm:mt-5 sm:text-lg"
+                  style={{
+                    opacity: titleP,
+                    transform: `translateY(${(1 - titleP) * 12}px)`,
+                  }}
+                >
+                  {r.title}
+                </h3>
+                {/* Description last */}
+                <p
+                  className="mt-2 text-xs leading-relaxed text-slate-300 sm:mt-3 sm:text-sm"
+                  style={{
+                    opacity: descP,
+                    transform: `translateY(${(1 - descP) * 12}px)`,
+                  }}
+                >
+                  {r.description}
+                </p>
+              </article>
             );
           })}
         </div>
+
+        {/* Progress bar + counter + scroll hint (pinned mode only) */}
+        {!reduced && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-4 flex flex-col items-center gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-400">
+              {progress < 0.05
+                ? "Scroll to reveal ↓"
+                : `${String(revealed).padStart(2, "0")} / 04`}
+            </p>
+            <div className="h-1 w-40 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-brand-400"
+                style={{ width: `${progress * 100}%` }}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
