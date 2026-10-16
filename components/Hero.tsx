@@ -6,24 +6,25 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Hero — rounded-rectangle image slider (almost full width, not full screen).
  * Auto-advancing slides with crossfade + slow Ken Burns zoom, arrows, dots
  * with an animated progress bar, and the headline layered on top.
- * Pauses on hover; respects prefers-reduced-motion.
+ * Never pauses on hover; respects prefers-reduced-motion.
+ * Slides are Eman's own real listing photos (public/hero-*.jpg).
  */
 const SLIDES = [
   {
-    src: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1600&auto=format&fit=crop",
-    alt: "Luxury home exterior at dusk, professionally edited",
+    src: "/hero-1.jpg",
+    alt: "Suburban home exterior in daylight",
   },
   {
-    src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop",
-    alt: "Bright staged living room interior",
+    src: "/hero-2.jpg",
+    alt: "Luxury villa with pool at twilight",
   },
   {
-    src: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600&auto=format&fit=crop",
-    alt: "Modern villa with pool at twilight",
+    src: "/hero-3.jpg",
+    alt: "Warmly lit home entrance at twilight",
   },
   {
-    src: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop",
-    alt: "Staged interior with designer furniture",
+    src: "/hero-4.jpg",
+    alt: "Bright dining area interior",
   },
 ];
 
