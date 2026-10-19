@@ -111,7 +111,7 @@ export default function WhyChooseUs() {
     <section
       id="why-us"
       ref={ref}
-      className="relative scroll-mt-20 overflow-hidden bg-[#010409]"
+      className="relative scroll-mt-20 bg-[#010409]"
       style={reduced ? undefined : { height: "320vh" }}
     >
       {/* Screen-reader heading (the giant text is decorative) */}
