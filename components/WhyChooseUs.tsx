@@ -99,10 +99,15 @@ export default function WhyChooseUs() {
   const headT = reduced ? 1 : Math.min(1, progress / 0.2);
   const headVw = 5.5 * (1 - 0.3 * headT);
 
-  // Background: the whole section smoothly blends from near-black to a little
-  // dark blue as it pins — one continuous color, no hard line anywhere.
-  const bgT = reduced ? 1 : Math.min(1, progress / 0.25);
-  const bg = `rgb(${Math.round(1 + 13 * bgT)}, ${Math.round(4 + 47 * bgT)}, ${Math.round(9 + 76 * bgT)})`;
+  // Background: smoothly blends across the whole journey — starts at brand-900
+  // (exactly the previous section's bottom color, so no line at the top),
+  // goes to a little dark blue while pinned, then eases to brand-950
+  // (exactly the next section's top color, so no line at the bottom either).
+  const bgRamp = reduced ? 1 : Math.min(1, progress / 0.25);
+  const bgOut = reduced ? 0 : Math.min(1, Math.max(0, (progress - 0.8) / 0.2));
+  const mix = (a: number, b: number, c: number) =>
+    Math.round(a + (b - a) * bgRamp + (c - b) * bgOut);
+  const bg = `rgb(${mix(8, 14, 4)}, ${mix(24, 51, 13)}, ${mix(48, 85, 28)})`;
 
   // Card i reveals across [0.2 + i*0.2, +0.15], one by one.
   const cardP = (i: number) => {
