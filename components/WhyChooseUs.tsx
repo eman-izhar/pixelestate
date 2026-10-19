@@ -94,9 +94,10 @@ export default function WhyChooseUs() {
     };
   }, []);
 
-  // Heading: full size at progress 0, settles to 65% by progress 0.2, stays.
+  // Heading: full 12vw at progress 0, shrinks to ~7.8vw by progress 0.2, stays.
+  // Font-size (not transform scale) so the layout shrinks too — no empty gap.
   const headT = reduced ? 1 : Math.min(1, progress / 0.2);
-  const headScale = 1 - 0.35 * headT;
+  const headVw = 12 * (1 - 0.35 * headT);
 
   // Card i reveals across [0.2 + i*0.2, +0.15], one by one.
   const cardP = (i: number) => {
@@ -127,15 +128,11 @@ export default function WhyChooseUs() {
         }
       >
         {/* Pinned giant heading — always visible, settles smaller on scroll */}
-        <div
-          aria-hidden="true"
-          className="w-full px-4 text-center"
-          style={{
-            transform: `scale(${headScale})`,
-            transformOrigin: "top center",
-          }}
-        >
-          <p className="text-[12vw] font-extrabold uppercase leading-[0.92] tracking-tight text-white">
+        <div aria-hidden="true" className="w-full px-4 text-center">
+          <p
+            className="font-extrabold uppercase leading-[0.92] tracking-tight text-white"
+            style={{ fontSize: `${headVw}vw` }}
+          >
             Why
             <br />
             Pixel Estate
