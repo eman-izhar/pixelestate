@@ -99,8 +99,10 @@ export default function WhyChooseUs() {
   const headT = reduced ? 1 : Math.min(1, progress / 0.2);
   const headVw = 5.5 * (1 - 0.3 * headT);
 
-  // Background: smoothly ramps to a little dark blue as the section pins.
+  // Background: the whole section smoothly blends from near-black to a little
+  // dark blue as it pins — one continuous color, no hard line anywhere.
   const bgT = reduced ? 1 : Math.min(1, progress / 0.25);
+  const bg = `rgb(${Math.round(1 + 13 * bgT)}, ${Math.round(4 + 47 * bgT)}, ${Math.round(9 + 76 * bgT)})`;
 
   // Card i reveals across [0.2 + i*0.2, +0.15], one by one.
   const cardP = (i: number) => {
@@ -115,8 +117,11 @@ export default function WhyChooseUs() {
     <section
       id="why-us"
       ref={ref}
-      className="relative scroll-mt-20 bg-[#010409]"
-      style={reduced ? undefined : { height: "320vh" }}
+      className="relative scroll-mt-20"
+      style={{
+        backgroundColor: bg,
+        ...(reduced ? {} : { height: "320vh" }),
+      }}
     >
       {/* Screen-reader heading (the giant text is decorative) */}
       <h2 className="sr-only">
@@ -130,13 +135,6 @@ export default function WhyChooseUs() {
             : "sticky top-0 flex h-svh flex-col justify-center overflow-hidden"
         }
       >
-        {/* Dark-blue wash that smoothly fades in as the section pins */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-brand-800"
-          style={{ opacity: bgT }}
-        />
-
         {/* Pinned giant heading — one line, always visible, settles smaller on scroll */}
         <div aria-hidden="true" className="relative w-full px-4 text-center">
           <p
