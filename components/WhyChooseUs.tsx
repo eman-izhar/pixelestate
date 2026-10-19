@@ -6,7 +6,7 @@ const REASONS = [
   {
     title: "Turnaround you can schedule around",
     description:
-      "Standard orders come back within 24 hours, and rush orders even faster. We publish our delivery windows and hit them — your listing calendar never waits on us.",
+      "24-hour standard turnaround, faster on rush. We publish delivery windows — and hit them.",
     icon: (
       <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8}>
         <circle cx="12" cy="12" r="9" />
@@ -17,7 +17,7 @@ const REASONS = [
   {
     title: "Expert eyes on every frame",
     description:
-      "Smart tools speed up the routine work, but a trained editor reviews and refines every image. You get machine consistency with a human sense of what sells a room.",
+      "Smart tools for speed, trained editors for the finish. Machine consistency with a human eye.",
     icon: (
       <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8}>
         <circle cx="12" cy="12" r="3.2" />
@@ -28,7 +28,7 @@ const REASONS = [
   {
     title: "Fits the way you already work",
     description:
-      "Upload from your phone, your desktop, or straight from your delivery platform. Simple order portal, clear specs per job, and organized downloads — no retraining your team.",
+      "Upload from anywhere, get organized downloads back. No retraining your team.",
     icon: (
       <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8}>
         <rect x="3" y="4" width="18" height="12" rx="2" />
@@ -39,7 +39,7 @@ const REASONS = [
   {
     title: "A real team behind you",
     description:
-      "Every account gets a dedicated point of contact who learns your style guide and preferences. Questions get answers from people who know your jobs — not a ticket queue.",
+      "A dedicated contact who learns your style. Answers from people, not a ticket queue.",
     icon: (
       <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
@@ -94,10 +94,13 @@ export default function WhyChooseUs() {
     };
   }, []);
 
-  // Heading: full 12vw at progress 0, shrinks to ~7.8vw by progress 0.2, stays.
+  // Heading: one line, 5.5vw at progress 0, settles to ~3.85vw by progress 0.2, stays.
   // Font-size (not transform scale) so the layout shrinks too — no empty gap.
   const headT = reduced ? 1 : Math.min(1, progress / 0.2);
-  const headVw = 12 * (1 - 0.35 * headT);
+  const headVw = 5.5 * (1 - 0.3 * headT);
+
+  // Background: smoothly ramps to a little dark blue as the section pins.
+  const bgT = reduced ? 1 : Math.min(1, progress / 0.25);
 
   // Card i reveals across [0.2 + i*0.2, +0.15], one by one.
   const cardP = (i: number) => {
@@ -127,28 +130,31 @@ export default function WhyChooseUs() {
             : "sticky top-0 flex h-svh flex-col justify-center overflow-hidden"
         }
       >
-        {/* Pinned giant heading — always visible, settles smaller on scroll */}
-        <div aria-hidden="true" className="w-full px-4 text-center">
+        {/* Dark-blue wash that smoothly fades in as the section pins */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-brand-800"
+          style={{ opacity: bgT }}
+        />
+
+        {/* Pinned giant heading — one line, always visible, settles smaller on scroll */}
+        <div aria-hidden="true" className="relative w-full px-4 text-center">
           <p
-            className="font-extrabold uppercase leading-[0.92] tracking-tight text-white"
+            className="whitespace-nowrap font-extrabold uppercase leading-[0.92] tracking-tight text-white"
             style={{ fontSize: `${headVw}vw` }}
           >
-            Why
-            <br />
-            Pixel Estate
-            <br />
-            Media?
+            Why Pixel Estate Media?
           </p>
         </div>
 
         {/* Supporting line */}
-        <p className="mx-auto mt-4 max-w-2xl px-4 text-center text-sm leading-relaxed text-slate-300 sm:mt-6 sm:text-base">
+        <p className="relative mx-auto mt-4 max-w-2xl px-4 text-center text-sm leading-relaxed text-slate-300 sm:mt-6 sm:text-base">
           Volume without the quality drop. Deadlines without the drama.
           Here&apos;s how we make outsourcing feel like an in-house team.
         </p>
 
         {/* Cards — one by one, 3D flip-up scrubbed by scroll */}
-        <div className="mx-auto mt-6 grid w-full max-w-7xl grid-cols-2 gap-3 px-4 sm:mt-10 sm:gap-6 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="relative mx-auto mt-6 grid w-full max-w-7xl grid-cols-2 gap-3 px-4 sm:mt-10 sm:gap-6 sm:px-6 lg:grid-cols-4 lg:px-8">
           {REASONS.map((r, i) => {
             const p = cardP(i);
             const iconP = Math.min(1, Math.max(0, (p - 0.1) / 0.5));
