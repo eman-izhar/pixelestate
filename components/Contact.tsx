@@ -3,23 +3,46 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 
-// PLACEHOLDER contact details — replace with Eman's real email/phone.
-export const CONTACT_EMAIL = "hello@pixelestatemedia.com";
-export const CONTACT_PHONE = "+1 (555) 000-0000";
+// Real contact details (confirmed by Eman, Oct 2026).
+export const CONTACT_EMAIL = "pixelestateofficial@gmail.com";
+export const CONTACT_PHONE = "+1 (406) 316-0764";
 
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [notice, setNotice] = useState<"" | "sent" | "mail">("");
+  const [error, setError] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Front-end only: open the visitor's mail app with a prefilled message.
-    const subject = encodeURIComponent(`New enquiry from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    setSent(true);
+    setSending(true);
+    setError(false);
+    setNotice("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (res.status === 501) {
+        // Brevo key not configured yet — fall back to the visitor's mail app.
+        const subject = encodeURIComponent(`New enquiry from ${name}`);
+        const body = encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\n\n${message}`
+        );
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        setNotice("mail");
+        return;
+      }
+      if (!res.ok) throw new Error("send failed");
+      setNotice("sent");
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   const inputClass =
@@ -91,9 +114,6 @@ export default function Contact() {
                   </span>
                 </a>
               </div>
-              <p className="mt-8 text-xs text-slate-500">
-                PLACEHOLDER — replace the email and phone above with real contact details.
-              </p>
             </div>
           </Reveal>
           <Reveal delay={140}>
@@ -116,13 +136,24 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-brand-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-600/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl"
+                  disabled={sending}
+                  className="w-full rounded-xl bg-brand-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-600/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Send Message
+                  {sending ? "Sending…" : "Send Message"}
                 </button>
-                {sent && (
+                {notice === "sent" && (
+                  <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+                    Thanks! Your message has been sent — we&apos;ll reply within one business day.
+                  </p>
+                )}
+                {notice === "mail" && (
                   <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
                     Opening your email app now — your message is prefilled and ready to send.
+                  </p>
+                )}
+                {error && (
+                  <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+                    Something went wrong — please email us directly at {CONTACT_EMAIL}.
                   </p>
                 )}
               </div>
