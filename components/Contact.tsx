@@ -4,7 +4,7 @@ import { useState } from "react";
 import Reveal from "./Reveal";
 
 // Real contact details (confirmed by Eman, Oct 2026).
-export const CONTACT_EMAIL = "pixelestateofficial@gmail.com";
+export const CONTACT_EMAIL = "pixelestateoffical@gmail.com";
 export const CONTACT_PHONE = "+1 (406) 316-0764";
 
 export default function Contact() {

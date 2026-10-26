@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 /**
  * Contact form → Brevo transactional email.
- * Sends each submission to the business inbox (pixelestateofficial@gmail.com)
+ * Sends each submission to the business inbox (pixelestateoffical@gmail.com)
  * with the visitor's address as reply-to.
  * Needs BREVO_API_KEY in the environment; optional BREVO_SENDER_EMAIL
  * (must be a Brevo-verified sender; defaults to the business inbox).
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid_fields" }, { status: 400 });
   }
 
-  const sender = process.env.BREVO_SENDER_EMAIL || "pixelestateofficial@gmail.com";
+  const sender = process.env.BREVO_SENDER_EMAIL || "pixelestateoffical@gmail.com";
 
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     },
     body: JSON.stringify({
       sender: { name: "Pixel Estate Media website", email: sender },
-      to: [{ email: "pixelestateofficial@gmail.com" }],
+      to: [{ email: "pixelestateoffical@gmail.com" }],
       replyTo: { email, name },
       subject: `New enquiry from ${name} — Pixel Estate Media website`,
       textContent: `Name: ${name}\nEmail: ${email}\n\n${message}`,
