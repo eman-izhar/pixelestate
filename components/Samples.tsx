@@ -5,65 +5,118 @@ import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 
 /**
- * Samples (section 4) — ONE big showcase slider.
- * Replaces the three small cartoon before/after sliders.
- * Uses Eman's own real listing photos (public/hero-*.jpg) — the same
- * finals already on the hero, shown here full-frame, one at a time.
- * To add a 5th showcase image: add one entry below + its photo file.
+ * Samples (section 4) — ONE big before/after slider.
+ * Not three small sliders, not a plain showcase slider: a single large
+ * drag-handle comparison. Thumbnails switch the photo pair (4 photos),
+ * so the one slider still covers the full showcase set.
+ * Photos are Eman's own real listing photos (public/hero-*.jpg).
+ * Honest preview: there are no real client "before" files yet, so the
+ * BEFORE side is the same photo dulled (darker, flatter, desaturated)
+ * to preview the difference — real client before/afters replace it
+ * when available. See the note under the slider.
  */
 const SLIDES = [
   {
     src: "/hero-1.jpg",
     alt: "Suburban home exterior in daylight",
     label: "Exterior · Daylight",
-    caption: "Clean daylight exterior, balanced and listing-ready.",
+    caption: "Flat daylight exterior → balanced, listing-ready.",
   },
   {
     src: "/hero-2.jpg",
     alt: "Luxury villa with pool at twilight",
     label: "Twilight · Pool villa",
-    caption: "Twilight warmth that makes the listing glow after dark.",
+    caption: "Daylight pool villa → warm twilight glow.",
   },
   {
     src: "/hero-3.jpg",
     alt: "Warmly lit home entrance at twilight",
     label: "Entrance · Twilight",
-    caption: "Warm light at the door — the first photo buyers remember.",
+    caption: "Dull entrance shot → warm light buyers remember.",
   },
   {
     src: "/hero-4.jpg",
     alt: "Bright dining area interior",
     label: "Interior · Dining",
-    caption: "Bright, balanced interiors that feel open and lived-in.",
+    caption: "Flat interior light → bright, balanced room.",
   },
 ];
 
-const SLIDE_MS = 5000;
+/** Dull "before" look: same photo, darker + flatter + less colour. No blur. */
+const BEFORE_FILTER =
+  "grayscale(0.35) brightness(0.72) contrast(0.85) saturate(0.55)";
 
 export default function Samples() {
   const [index, setIndex] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const touchX = useRef<number | null>(null);
+  const [pos, setPos] = useState(50);
+  const [dragging, setDragging] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const sweptRef = useRef(false);
 
+  const update = useCallback((clientX: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setPos(Math.min(98, Math.max(2, pct)));
+  }, []);
+
+  // One smooth intro sweep when the slider first scrolls into view, so
+  // visitors notice the handle. Skipped for reduced motion.
   useEffect(() => {
-    setReducedMotion(
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const el = trackRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !sweptRef.current) {
+          sweptRef.current = true;
+          obs.disconnect();
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const start = performance.now();
+          const dur = 1400;
+          const tick = (now: number) => {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            setPos(18 + eased * 44);
+            if (t < 1) requestAnimationFrame(tick);
+            else {
+              const back = performance.now();
+              const backDur = 900;
+              const backTick = (n: number) => {
+                const bt = Math.min(1, (n - back) / backDur);
+                const be = 1 - Math.pow(1 - bt, 3);
+                setPos(62 - be * 12);
+                if (bt < 1) requestAnimationFrame(backTick);
+              };
+              requestAnimationFrame(backTick);
+            }
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.4 }
     );
+    obs.observe(el);
+    return () => obs.disconnect();
   }, []);
 
-  const goTo = useCallback((i: number) => {
+  const onPointerDown = (e: React.PointerEvent) => {
+    setDragging(true);
+    update(e.clientX);
+    const move = (ev: PointerEvent) => update(ev.clientX);
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+
+  const goToPair = (i: number) => {
     setIndex(((i % SLIDES.length) + SLIDES.length) % SLIDES.length);
-  }, []);
-
-  // Auto-advance (disabled only for reduced motion — never pauses on hover,
-  // same as the hero slider).
-  useEffect(() => {
-    if (reducedMotion) return;
-    const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % SLIDES.length);
-    }, SLIDE_MS);
-    return () => clearInterval(timer);
-  }, [reducedMotion, index]);
+    setPos(50);
+  };
 
   const slide = SLIDES[index];
 
@@ -72,103 +125,99 @@ export default function Samples() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Showcase"
-            title="See the finish up close."
-            subtitle="One big slider — our edited listing photos, full-frame. Swipe, tap the arrows, or pick a thumbnail."
+            eyebrow="Before & after"
+            title="Drag the handle. See the difference."
+            subtitle="One big slider — drag to reveal the edit. Tap a thumbnail below to switch photos."
           />
         </Reveal>
 
         <Reveal delay={120}>
+          {/* The ONE big before/after slider */}
           <div
-            className="relative mt-14 overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/10"
-            onTouchStart={(e) => {
-              touchX.current = e.touches[0].clientX;
+            ref={trackRef}
+            role="slider"
+            aria-label={`Before and after comparison — ${slide.label}`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(pos)}
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft") setPos((p) => Math.max(2, p - 4));
+              if (e.key === "ArrowRight") setPos((p) => Math.min(98, p + 4));
             }}
-            onTouchEnd={(e) => {
-              if (touchX.current === null) return;
-              const diff = e.changedTouches[0].clientX - touchX.current;
-              if (Math.abs(diff) > 50) goTo(index + (diff < 0 ? 1 : -1));
-              touchX.current = null;
-            }}
+            onPointerDown={onPointerDown}
+            className="ba-handle relative mt-14 h-[420px] select-none overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/10 sm:h-[540px] lg:h-[680px]"
           >
-            {/* Big single slider — crossfade + slow Ken Burns, like the hero */}
-            <div className="relative h-[420px] sm:h-[540px] lg:h-[680px]">
-              {SLIDES.map((s, i) => (
-                <img
-                  key={s.src}
-                  src={s.src}
-                  alt={s.alt}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  aria-hidden={i !== index}
-                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ease-out ${
-                    i === index ? "z-10 opacity-100" : "z-0 opacity-0"
-                  } ${i === index && !reducedMotion ? "kenburns" : ""}`}
-                />
-              ))}
-
-              {/* Readability gradient + caption */}
-              <div
+            {/* AFTER (edited) base layer — the real photo */}
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              draggable={false}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            {/* BEFORE layer, clipped to the left of the handle */}
+            <div
+              className="ba-clip absolute inset-0"
+              style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+            >
+              <img
+                src={slide.src}
+                alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-48 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent"
+                draggable={false}
+                className="h-full w-full object-cover"
+                style={{ filter: BEFORE_FILTER }}
               />
-              <div className="absolute bottom-0 left-0 right-0 z-30 px-5 pb-8 pt-4 sm:px-8">
-                <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-200 backdrop-blur-sm">
-                  {slide.label}
-                </p>
-                <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-white sm:text-lg">
-                  {slide.caption}
-                </p>
-              </div>
-
-              {/* Counter */}
-              <p className="absolute right-4 top-4 z-30 rounded-full bg-brand-950/60 px-3 py-1 text-sm font-bold tracking-widest text-white backdrop-blur-sm sm:right-6 sm:top-6">
-                {String(index + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
-              </p>
-
-              {/* Prev / next — visible on mobile too (phone-first) */}
-              <button
-                type="button"
-                aria-label="Previous showcase photo"
-                onClick={() => goTo(index - 1)}
-                className="absolute left-4 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:left-6"
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                aria-label="Next showcase photo"
-                onClick={() => goTo(index + 1)}
-                className="absolute right-4 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:right-6"
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-
-              {/* Auto-advance progress bar */}
-              {!reducedMotion && (
-                <div className="absolute inset-x-0 bottom-0 z-40 h-1 bg-white/10">
-                  <div
-                    key={index}
-                    className="h-full bg-brand-400"
-                    style={{ animation: `slide-progress ${SLIDE_MS}ms linear forwards` }}
-                  />
-                </div>
-              )}
             </div>
+
+            {/* Handle line */}
+            <div
+              className="absolute inset-y-0"
+              style={{ left: `calc(${pos}% - 2px)` }}
+              aria-hidden="true"
+            >
+              <div className="h-full w-1 bg-white shadow-[0_0_12px_rgba(8,24,48,0.45)]" />
+            </div>
+            {/* Handle knob */}
+            <div
+              className={`absolute top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-xl ring-4 sm:h-14 sm:w-14 ${
+                dragging ? "ring-brand-300" : "ring-brand-100"
+              }`}
+              style={{ left: `${pos}%` }}
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 6l-4 6 4 6M15 6l4 6-4 6" />
+              </svg>
+            </div>
+
+            <span className="absolute left-4 top-4 rounded-md bg-ink/80 px-2.5 py-1 text-xs font-bold text-white">
+              BEFORE
+            </span>
+            <span className="absolute right-4 top-4 rounded-md bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">
+              AFTER
+            </span>
           </div>
 
-          {/* Thumbnails — one per showcase image, tap to jump */}
-          <div className="mt-5 grid grid-cols-4 gap-3 sm:gap-4">
+          {/* Caption + pair counter */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-base font-medium text-slate-200">
+              <span className="text-brand-300">{slide.label}:</span> {slide.caption}
+            </p>
+            <p className="rounded-full bg-white/10 px-3 py-1 text-sm font-bold tracking-widest text-white">
+              {String(index + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
+            </p>
+          </div>
+
+          {/* Thumbnails — switch the photo pair inside the one slider */}
+          <div className="mt-4 grid grid-cols-4 gap-3 sm:gap-4">
             {SLIDES.map((s, i) => (
               <button
                 key={s.src}
                 type="button"
-                aria-label={`Show ${s.label}`}
+                aria-label={`Show before and after for ${s.label}`}
                 aria-current={i === index}
-                onClick={() => goTo(i)}
+                onClick={() => goToPair(i)}
                 className={`group overflow-hidden rounded-xl ring-2 transition-all duration-300 sm:rounded-2xl ${
                   i === index
                     ? "ring-brand-400 shadow-lg shadow-brand-400/20"
@@ -185,7 +234,7 @@ export default function Samples() {
             ))}
           </div>
           <p className="mt-4 text-center text-sm text-slate-400">
-            Showing our edited listing photos — send a 5th showcase image any time and it slots straight in.
+            Preview: the before side is the same photo dulled to show the difference — real client before/afters replace it when available.
           </p>
         </Reveal>
       </div>
