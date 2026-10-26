@@ -6,14 +6,13 @@ import Reveal from "./Reveal";
 
 /**
  * Samples (section 4) — ONE big before/after slider.
- * Not three small sliders, not a plain showcase slider: a single large
- * drag-handle comparison. Thumbnails switch the photo pair (4 photos),
- * so the one slider still covers the full showcase set.
+ * No thumbnails below: photo pairs switch with the side arrows, and the
+ * pair number sits on the slider itself. Nothing sits underneath it.
  * Photos are Eman's own real listing photos (public/hero-*.jpg).
  * Honest preview: there are no real client "before" files yet, so the
  * BEFORE side is the same photo dulled (darker, flatter, desaturated)
  * to preview the difference — real client before/afters replace it
- * when available. See the note under the slider.
+ * when available. See the small note inside the slider.
  */
 const SLIDES = [
   {
@@ -127,12 +126,12 @@ export default function Samples() {
           <SectionHeading
             eyebrow="Before & after"
             title="Drag the handle. See the difference."
-            subtitle="One big slider — drag to reveal the edit. Tap a thumbnail below to switch photos."
+            subtitle="One big slider — drag to reveal the edit. Use the side arrows to switch photos."
           />
         </Reveal>
 
         <Reveal delay={120}>
-          {/* The ONE big before/after slider */}
+          {/* The ONE big before/after slider — nothing below it */}
           <div
             ref={trackRef}
             role="slider"
@@ -197,45 +196,51 @@ export default function Samples() {
             <span className="absolute right-4 top-4 rounded-md bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">
               AFTER
             </span>
-          </div>
 
-          {/* Caption + pair counter */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-base font-medium text-slate-200">
-              <span className="text-brand-300">{slide.label}:</span> {slide.caption}
-            </p>
-            <p className="rounded-full bg-white/10 px-3 py-1 text-sm font-bold tracking-widest text-white">
-              {String(index + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
-            </p>
-          </div>
+            {/* Side arrows — switch to the previous / next photo pair.
+                stopPropagation so tapping an arrow doesn't drag the handle. */}
+            <button
+              type="button"
+              aria-label="Previous photo"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => goToPair(index - 1)}
+              className="absolute left-4 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:left-6"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Next photo"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => goToPair(index + 1)}
+              className="absolute right-4 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-brand-950/50 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-brand-600 sm:right-6"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
 
-          {/* Thumbnails — switch the photo pair inside the one slider */}
-          <div className="mt-4 grid grid-cols-4 gap-3 sm:gap-4">
-            {SLIDES.map((s, i) => (
-              <button
-                key={s.src}
-                type="button"
-                aria-label={`Show before and after for ${s.label}`}
-                aria-current={i === index}
-                onClick={() => goToPair(i)}
-                className={`group overflow-hidden rounded-xl ring-2 transition-all duration-300 sm:rounded-2xl ${
-                  i === index
-                    ? "ring-brand-400 shadow-lg shadow-brand-400/20"
-                    : "opacity-60 ring-white/10 hover:opacity-100 hover:ring-white/40"
-                }`}
-              >
-                <img
-                  src={s.src}
-                  alt=""
-                  loading="lazy"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </button>
-            ))}
+            {/* Caption, pair number + preview note — on the slider, not below it */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent"
+            />
+            <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 flex flex-wrap items-end justify-between gap-3 px-5 pb-5 sm:px-8 sm:pb-6">
+              <div className="max-w-xl">
+                <p className="text-base font-medium text-white sm:text-lg">
+                  <span className="text-brand-300">{slide.label}:</span> {slide.caption}
+                </p>
+                <p className="mt-1 text-xs text-slate-300">
+                  Preview: the before side is the same photo dulled — real client before/afters replace it when available.
+                </p>
+              </div>
+              <p className="rounded-full bg-brand-950/60 px-3 py-1 text-sm font-bold tracking-widest text-white backdrop-blur-sm">
+                {String(index + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
+              </p>
+            </div>
           </div>
-          <p className="mt-4 text-center text-sm text-slate-400">
-            Preview: the before side is the same photo dulled to show the difference — real client before/afters replace it when available.
-          </p>
         </Reveal>
       </div>
     </section>

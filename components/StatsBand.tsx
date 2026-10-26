@@ -76,11 +76,11 @@ export default function StatsBand() {
     return () => obs.disconnect();
   }, []);
 
+  // No side glows: the old side blobs were taller than this band, so the
+  // band's edges clipped them into hard rectangles with sharp corners.
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-16 sm:py-20">
-      <div aria-hidden="true" className="drift pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-brand-600/20 blur-3xl" />
-      <div aria-hidden="true" className="drift pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-brand-400/15 blur-3xl" style={{ animationDelay: "-7s" }} />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div ref={gridRef} className="grid grid-cols-2 gap-10 text-center lg:grid-cols-4">
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 100}>
