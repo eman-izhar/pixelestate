@@ -126,7 +126,6 @@ export default function Samples() {
           <SectionHeading
             eyebrow="Before & after"
             title="Drag the handle. See the difference."
-            subtitle="One big slider — drag to reveal the edit. Use the side arrows to switch photos."
           />
         </Reveal>
 
