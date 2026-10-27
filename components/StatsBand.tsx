@@ -78,20 +78,45 @@ export default function StatsBand() {
 
   // No side glows: the old side blobs were taller than this band, so the
   // band's edges clipped them into hard rectangles with sharp corners.
+  // Glowing line (desktop only): a single horizontal track runs across
+  // the whole band above the numbers and draws left → right as the
+  // count-ups start, with one glowing dot centred over each stat.
+  // Each dot sits inside its own stat cell, so it stays exactly centred
+  // over its number no matter the grid gap. On mobile (2-column grid)
+  // the line is hidden — a horizontal line cannot link a 2×2 grid
+  // without crossing rows — and the stats keep their count-up.
+  const lineWidth = reducedMotion ? "100%" : started ? "100%" : "0%";
+
   return (
     <section className="bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div ref={gridRef} className="grid grid-cols-2 gap-10 text-center lg:grid-cols-4">
-          {STATS.map((s, i) => (
-            <Reveal key={s.label} delay={i * 100}>
-              <div>
-                <p className="bg-gradient-to-r from-brand-300 to-brand-400 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">
-                  <CountUp value={s.value} suffix={s.suffix} started={started} reducedMotion={reducedMotion} />
-                </p>
-                <p className="mt-2 text-sm font-medium text-slate-300">{s.label}</p>
-              </div>
-            </Reveal>
-          ))}
+        <div ref={gridRef} className="relative">
+          <div aria-hidden="true" className="absolute left-0 right-0 top-[5px] hidden lg:block">
+            <div className="absolute inset-x-0 h-0.5 bg-white/10" />
+            <div
+              className="absolute inset-y-0 left-0 h-0.5 bg-gradient-to-r from-brand-600 via-brand-400 to-brand-300 shadow-[0_0_12px_rgba(88,184,216,0.7)]"
+              style={{
+                width: lineWidth,
+                transition: reducedMotion ? "none" : "width 1.6s cubic-bezier(0.22, 1, 0.36, 1)",
+              }}
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-10 text-center lg:grid-cols-4">
+            {STATS.map((s, i) => (
+              <Reveal key={s.label} delay={i * 100}>
+                <div className="relative lg:pt-8">
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-1/2 top-0 hidden h-3 w-3 -translate-x-1/2 rounded-full bg-brand-300 shadow-[0_0_14px_rgba(88,184,216,0.9)] lg:block"
+                  />
+                  <p className="bg-gradient-to-r from-brand-300 to-brand-400 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">
+                    <CountUp value={s.value} suffix={s.suffix} started={started} reducedMotion={reducedMotion} />
+                  </p>
+                  <p className="mt-2 text-sm font-medium text-slate-300">{s.label}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
