@@ -79,7 +79,13 @@ export default function Navbar() {
             Contact
           </a>
         </div>
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 lg:flex">
+          <a
+            href="/contact"
+            className="rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-brand-400/60 hover:bg-white/10"
+          >
+            Free Trial
+          </a>
           <a
             href="/contact"
             className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-600/30 transition-all hover:-translate-y-0.5 hover:bg-brand-700"
@@ -152,6 +158,13 @@ export default function Navbar() {
             className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-brand-300"
           >
             Contact
+          </a>
+          <a
+            href="/contact"
+            onClick={() => setOpen(false)}
+            className="mt-2 block rounded-lg border border-white/30 px-3 py-2.5 text-center text-sm font-semibold text-white"
+          >
+            Free Trial
           </a>
           <a
             href="/contact"
