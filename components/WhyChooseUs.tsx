@@ -116,7 +116,6 @@ export default function WhyChooseUs() {
     return Math.min(1, Math.max(0, (progress - start) / 0.15));
   };
 
-  const revealed = REASONS.filter((_, i) => cardP(i) >= 1).length;
 
   return (
     <section
@@ -208,22 +207,6 @@ export default function WhyChooseUs() {
           })}
         </div>
 
-        {/* Progress bar + counter + scroll hint (pinned mode only) */}
-        {!reduced && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-4 flex flex-col items-center gap-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-400">
-              {progress < 0.05
-                ? "Scroll to reveal ↓"
-                : `${String(revealed).padStart(2, "0")} / 04`}
-            </p>
-            <div className="h-1 w-40 overflow-hidden rounded-full bg-white/10">
-              <div
-                className="h-full rounded-full bg-brand-400"
-                style={{ width: `${progress * 100}%` }}
-              />
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
