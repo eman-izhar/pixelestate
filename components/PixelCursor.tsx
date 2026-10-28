@@ -5,20 +5,20 @@ import { useEffect, useRef } from "react";
 const TRAIL_COLORS = ["#58B8D8", "#1B5A8A", "#A9D1E8", "#3FA9CF"];
 
 /**
- * Site-wide pen cursor (Pixel Estate brand: editing by hand).
- * A diagonal pen follows the mouse with its NIB TIP as the exact
- * click point — the tip stays pinned to the mouse position even
- * when the pen grows slightly over clickable elements (the scale
- * uses the nib tip as its transform origin, so the tip never drifts).
+ * Site-wide cursor: a SIMPLE default-style arrow, coloured brand
+ * blue, plus the dissolving pixel trail when the mouse moves.
+ * (The pen-with-nib cursor was replaced by this at Eman's call —
+ * she preferred a plain arrow with just the trail effect.)
+ * The arrow tip is the exact click point and never grows or drifts.
  * The dissolving pixel trail behind it is unchanged.
  * - Only on devices with a fine pointer (mouse). Touch devices keep native touch.
  * - Native cursor is hidden via CSS (globals.css) on fine pointers.
  * - Hidden over text inputs so the native I-beam takes over.
- * - Respects prefers-reduced-motion: no trail, just the pen.
+ * - Respects prefers-reduced-motion: no trail, just the arrow.
  *
- * Pen geometry (48×48 viewBox, rendered at 40px): the nib tip is at
- * (2, 46) in viewBox units = (2px, 38px) at render size, so the main
- * div is offset by (-2px, -38px) and its transform origin is the tip.
+ * Arrow geometry (24×24 viewBox, rendered at 32px): the tip is at
+ * (4, 2) in viewBox units = (5px, 3px) at render size, so the main
+ * div is offset by (-5px, -3px) and its transform origin is the tip.
  */
 export default function PixelCursor() {
   const mainRef = useRef<HTMLDivElement>(null);
@@ -41,10 +41,8 @@ export default function PixelCursor() {
       pos.y += (target.y - pos.y) * 0.4;
       const main = mainRef.current;
       if (main) {
-        // Gentle growth over clickables (1.25×, not 1.6× — a pen at
-        // 1.6× would be ~64px and hide the text under it).
-        const scale = interactiveRef.current ? 1.25 : 1;
-        main.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-2px, -38px) scale(${scale})`;
+        // Simple arrow: no growth over clickables, tip never drifts.
+        main.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-5px, -3px)`;
         main.style.opacity = visibleRef.current ? "1" : "0";
       }
       raf = requestAnimationFrame(loop);
@@ -99,30 +97,26 @@ export default function PixelCursor() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[60] overflow-hidden"
       />
-      {/* pen cursor — nib tip at (2px, 38px) is the click point */}
+      {/* simple blue arrow — tip at (5px, 3px) is the click point */}
       <div
         ref={mainRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[61] h-10 w-10 opacity-0"
-        style={{ transformOrigin: "2px 38px" }}
+        className="pointer-events-none fixed left-0 top-0 z-[61] h-8 w-8 opacity-0"
+        style={{ transformOrigin: "5px 3px" }}
       >
         <svg
-          viewBox="0 0 48 48"
+          viewBox="0 0 24 24"
           className="h-full w-full"
-          style={{ filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.45)) drop-shadow(0 0 6px rgba(88,184,216,0.55))" }}
+          style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.5)) drop-shadow(0 0 5px rgba(88,184,216,0.5))" }}
         >
-          {/* pen barrel (diagonal, top-right) */}
-          <polygon points="30,4 44,18 24,38 10,24" fill="#1B5A8A" />
-          {/* barrel highlight stripe */}
-          <polygon points="30,4 36,10 16,30 10,24" fill="#58B8D8" opacity="0.55" />
-          {/* barrel end cap edge */}
-          <line x1="30" y1="4" x2="44" y2="18" stroke="#58B8D8" strokeWidth="2" strokeLinecap="round" />
-          {/* nib (bottom-left, sky) — tip at (2,46) */}
-          <polygon points="10,24 24,38 2,46" fill="#58B8D8" />
-          {/* nib slit from tip toward the barrel */}
-          <line x1="2" y1="46" x2="14" y2="34" stroke="#081830" strokeWidth="1.5" strokeLinecap="round" />
-          {/* nib breather hole */}
-          <circle cx="12" cy="36" r="1.8" fill="#081830" />
+          {/* default-style pointer arrow, filled brand sky blue */}
+          <path
+            d="M4 2 L4 20 L8 16 L11 22 L14 20 L11 14 L18 14 Z"
+            fill="#58B8D8"
+            stroke="#0E3355"
+            strokeWidth="1.25"
+            strokeLinejoin="round"
+          />
         </svg>
       </div>
     </>
