@@ -170,16 +170,16 @@ export default function Hero() {
               className="hero-in mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:hidden"
               style={{ animationDelay: "0.32s" }}
             >
-              Pixel Estate Media turns raw photos, videos, and floor plans into polished, market-ready assets.
+              Raw photos, videos, and floor plans in — polished, market-ready assets out, edited by real people.
             </p>
             <p
               className="hero-in mx-auto mt-4 hidden max-w-2xl text-base leading-relaxed text-slate-200 sm:block sm:text-lg"
               style={{ animationDelay: "0.32s" }}
             >
-              Pixel Estate Media turns raw property photos, videos, and floor
-              plans into polished, market-ready assets. Expert human editors, a
-              quality promise on every order, and turnaround fast enough to keep
-              your listings moving.
+              You shoot, we edit. Send us your raw photos, videos, or floor
+              plans and we send them back polished and ready to list — checked
+              by a real editor on every order, fast enough that your listing
+              never waits on us.
             </p>
             {/* Morphing CTAs — on click they grow, turn pill-shaped, swap text, then scroll */}
             <div className="hero-in mt-9 flex flex-wrap justify-center gap-4" style={{ animationDelay: "0.42s" }}>
@@ -254,6 +254,15 @@ export default function Hero() {
               ))}
             </dl>
           </div>
+
+          {/* Real-photo caption — names the actual listing shot on show, so the slider reads as real work, not stock */}
+          <p
+            key={index}
+            aria-hidden="true"
+            className="absolute bottom-4 left-4 z-30 rounded-full border border-white/20 bg-brand-950/60 px-3 py-1 text-xs font-medium text-slate-200 backdrop-blur-sm sm:bottom-6 sm:left-6"
+          >
+            {SLIDES[index].alt}
+          </p>
 
           {/* Prev / next arrows */}
           <button

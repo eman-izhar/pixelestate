@@ -27,7 +27,7 @@ const SOLUTIONS: Solution[] = [
     href: "/photo-editing",
     headline: "Listing-ready photos, every single frame",
     description:
-      "Send us straight-out-of-camera shots — single exposures, brackets, or flash blends. Our editors return balanced, vibrant, true-to-life images that hold up on every portal and screen.",
+      "Send us the shots straight out of the camera — single exposures, brackets, flash blends, whatever you shot. We send them back balanced and true to life, ready for any portal or screen.",
     items: [
       {
         title: "Photo Enhancement",
@@ -101,7 +101,7 @@ const SOLUTIONS: Solution[] = [
     href: "/video-editing",
     headline: "Property films that hold attention",
     description:
-      "Your footage, cut like cinema. We edit walkthroughs and reels with pacing, color, music, and captions built for each platform — from YouTube to Instagram.",
+      "Send us your footage and we cut it like a film — walkthroughs and reels paced, graded, and captioned for each platform, from YouTube to Instagram.",
     items: [
       {
         title: "Walkthrough Edits",
@@ -138,7 +138,7 @@ const SOLUTIONS: Solution[] = [
     href: "/3d-staging",
     headline: "Empty rooms, fully imagined",
     description:
-      "Help buyers picture themselves at home. Our designers furnish vacant spaces with photorealistic, on-trend interiors — no moving trucks required.",
+      "We furnish your vacant rooms so buyers can picture themselves living there — realistic interiors, styled to the listing, no moving trucks needed.",
     items: [
       {
         title: "Virtual Staging",
@@ -245,13 +245,13 @@ export default function Services() {
   const solution = SOLUTIONS[active];
 
   return (
-    <section id="services" className="scroll-mt-20 bg-gradient-to-b from-brand-900 via-brand-950 to-brand-900 py-20 sm:py-28">
+    <section id="services" className="scroll-mt-20 bg-brand-950 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="What We Deliver"
             title="Every asset your listing needs, under one roof"
-            subtitle="Four specialties, one quality standard — pick a tab to see exactly what each one covers."
+            subtitle="Four things we do, all to the same standard. Pick a tab and see exactly what you get for each one."
           />
         </Reveal>
 

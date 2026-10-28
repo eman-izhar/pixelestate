@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: "Can you white-label your work for my photography brand?",
-    a: "Absolutely. Many of our clients resell our editing under their own brand. Files arrive clean and unbranded, and your end clients never need to know we exist.",
+    a: "Yes — plenty of photographers resell our editing under their own brand. Files arrive clean and unbranded, and your end clients never need to know we exist.",
   },
   {
     q: "What files can I send you?",
@@ -74,7 +74,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-20 bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 py-20 sm:py-28">
+    <section id="faq" className="scroll-mt-20 bg-brand-950 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
