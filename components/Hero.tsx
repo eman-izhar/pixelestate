@@ -253,9 +253,6 @@ export default function Hero() {
                 </button>
               ))}
             </dl>
-            <p className="hero-in mt-3 text-xs text-slate-400" style={{ animationDelay: "0.56s" }}>
-              *PLACEHOLDER stats — replace with Eman&apos;s confirmed SLA figures.
-            </p>
           </div>
 
           {/* Prev / next arrows */}
