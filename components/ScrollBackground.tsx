@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from "react";
  * One fixed layer behind everything whose colour slowly morphs as you
  * scroll — dark navy in the dark sections, white in the light sections —
  * instead of a fixed gradient stripe you scroll past. Each change takes
- * about one full viewport height of scrolling (half a viewport before
- * the section boundary, half after), eased, so slow scrolling means a
- * slow colour change.
+ * about one viewport height of scrolling and finishes just before the
+ * next section arrives, eased, so slow scrolling means a slow colour
+ * change — and content settles on its solid theme colour.
  *
  * Sections themselves carry NO background on the homepage (their own
  * gradients/solid colours were removed); this layer is the only page
@@ -80,21 +80,32 @@ export default function ScrollBackground() {
           }
           next = current;
         } else {
+          // Morph zones END just before each section's top (not after it):
+          // the previous design centred zones on section tops, so a short
+          // section's content was centred on screen while its morph was
+          // still early — white testimonial text washed out on a still-
+          // light background. Ending each morph before the section arrives
+          // means content is on (or within a few percent of) its solid
+          // theme colour by the time it settles on screen. Zones are
+          // clamped to start no earlier than the previous zone's end, so
+          // short sections compress their morph instead of jumping.
+          let prevEnd = -Infinity;
+          let prevColor: RGB = DARK;
           let found = false;
-          let prev: RGB = DARK;
           for (const s of stops) {
-            const start = s.top - 0.5 * vh;
-            const end = s.top + 0.5 * vh;
-            if (y >= start && y <= end) {
-              const t = (y - start) / vh;
-              next = lerp(prev, s.color, smooth(Math.min(1, Math.max(0, t))));
+            const end = s.top - 0.2 * vh;
+            const start = Math.max(s.top - 1.2 * vh, prevEnd);
+            if (y >= start && y <= end && end > start) {
+              const t = (y - start) / (end - start);
+              next = lerp(prevColor, s.color, smooth(Math.min(1, Math.max(0, t))));
               found = true;
               break;
             }
-            if (y > end) prev = s.color;
-            else break;
+            if (y > end) prevColor = s.color;
+            prevEnd = end;
+            if (y < start) break;
           }
-          if (!found) next = prev;
+          if (!found) next = prevColor;
         }
       }
       const str = css(next);
