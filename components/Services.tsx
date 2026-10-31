@@ -278,6 +278,7 @@ export default function Services() {
         </Reveal>
 
         {/* Active panel — two columns: text left, auto-rotating photos right */}
+        <Reveal delay={200}>
         <div key={active} className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Left: text */}
           <div>
@@ -339,6 +340,7 @@ export default function Services() {
             <PhotoRotator photos={solution.photos} label={solution.tab} />
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

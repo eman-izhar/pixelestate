@@ -46,6 +46,7 @@ const STEPS = [
 export default function Process() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [progress, setProgress] = useState(0);
+  const [pinned, setPinned] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -68,6 +69,13 @@ export default function Process() {
       const p = total > 0 ? -rect.top / total : 1;
       const next = Math.min(1, Math.max(0, p));
       setProgress((prev) => (Math.abs(next - prev) < 0.005 ? prev : next));
+      // Pin gate: step 1's threshold is 0, so without this it was visible
+      // before the pin — while the sticky viewport was still scrolling in
+      // from the bottom on a mid-morph background (white step text on a
+      // still-light background = the "How it works" glitch). Steps only
+      // switch on once the track top has reached the viewport top.
+      const pin = rect.top <= 0;
+      setPinned((prev) => (prev === pin ? prev : pin));
     };
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -119,7 +127,7 @@ export default function Process() {
             </div>
 
             {STEPS.map((s, i) => {
-              const active = reducedMotion || progress >= thresholds[i];
+              const active = reducedMotion || (progress >= thresholds[i] && pinned);
               return (
                 <div
                   key={s.num}

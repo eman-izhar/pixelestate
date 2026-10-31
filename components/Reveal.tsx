@@ -13,6 +13,14 @@ type Props = {
 /**
  * Scroll-triggered fade/slide-up reveal. Uses a single IntersectionObserver,
  * fires once per element, respects prefers-reduced-motion via CSS.
+ *
+ * Late trigger on purpose: the observer root is only the TOP THIRD of the
+ * viewport (bottom margin -65%), so text reveals only once it has scrolled
+ * well into view — after the page's scroll-driven background has finished
+ * morphing into that section's colour. The old trigger (40px above the
+ * viewport bottom) revealed text the moment it entered the screen, while
+ * the background was still mid-morph, so white text blended into the
+ * lightening background and dark text into the darkening one.
  */
 export default function Reveal({ children, delay = 0, className = "", as = "div" }: Props) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -35,7 +43,7 @@ export default function Reveal({ children, delay = 0, className = "", as = "div"
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -65% 0px" }
     );
     obs.observe(el);
     return () => obs.disconnect();
