@@ -88,7 +88,7 @@ export default function Hero() {
   }, [reducedMotion, index]);
 
   return (
-    <section className="relative bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 pb-16 pt-28 sm:pb-20 sm:pt-32">
+    <section className="relative pb-16 pt-28 sm:pb-20 sm:pt-32">
       {/* Rounded-rectangle slider panel — 100px margin from the sides on desktop */}
       <div className="hero-in relative mx-4 sm:mx-8 lg:mx-[100px]">
         <div className="relative min-h-[85vh] overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/10 lg:h-[1080px] lg:min-h-[1080px]">

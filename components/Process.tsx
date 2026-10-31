@@ -92,7 +92,7 @@ export default function Process() {
 
   return (
     <section ref={sectionRef} id="process" className="relative scroll-mt-20 md:h-[300vh]">
-      <div className="flex flex-col justify-center bg-gradient-to-b from-brand-900 via-brand-950 to-brand-950 py-20 sm:py-28 md:sticky md:top-0 md:h-svh md:overflow-hidden md:py-0">
+      <div className="flex flex-col justify-center py-20 sm:py-28 md:sticky md:top-0 md:h-svh md:overflow-hidden md:py-0">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading

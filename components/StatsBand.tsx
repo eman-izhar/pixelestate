@@ -88,7 +88,7 @@ export default function StatsBand() {
   const lineWidth = reducedMotion ? "100%" : started ? "100%" : "0%";
 
   return (
-    <section className="py-16 sm:py-20" style={{ backgroundImage: "linear-gradient(to bottom, #040D1C 0%, #E3F2FA 180px, #E3F2FA calc(100% - 180px), #081830 100%)" }}>
+    <section id="stats" className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div ref={gridRef} className="relative">
           <div aria-hidden="true" className="absolute left-0 right-0 top-[5px] hidden lg:block">

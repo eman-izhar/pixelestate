@@ -74,7 +74,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-20 py-20 sm:py-28" style={{ backgroundImage: "linear-gradient(to bottom, #040D1C 0%, #E3F2FA 180px, #E3F2FA calc(100% - 180px), #040D1C 100%)" }}>
+    <section id="faq" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading

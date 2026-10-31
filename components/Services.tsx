@@ -245,7 +245,7 @@ export default function Services() {
   const solution = SOLUTIONS[active];
 
   return (
-    <section id="services" className="scroll-mt-20 py-20 sm:py-28" style={{ backgroundImage: "linear-gradient(to bottom, #040D1C 0%, #E3F2FA 180px, #E3F2FA calc(100% - 180px), #081830 100%)" }}>
+    <section id="services" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
