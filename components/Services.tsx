@@ -205,7 +205,7 @@ function PhotoRotator({ photos, label }: { photos: Solution["photos"]; label: st
 
   return (
     <div
-      className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl shadow-black/50 ring-1 ring-white/10"
+      className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl shadow-black/20 ring-1 ring-brand-950/10"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -245,13 +245,14 @@ export default function Services() {
   const solution = SOLUTIONS[active];
 
   return (
-    <section id="services" className="scroll-mt-20 bg-brand-950 py-20 sm:py-28">
+    <section id="services" className="scroll-mt-20 py-20 sm:py-28" style={{ backgroundImage: "linear-gradient(to bottom, #040D1C 0%, #E3F2FA 180px, #E3F2FA calc(100% - 180px), #081830 100%)" }}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="What We Deliver"
             title="Every asset your listing needs, under one roof"
             subtitle="Four things we do, all to the same standard. Pick a tab and see exactly what you get for each one."
+            dark={false}
           />
         </Reveal>
 
@@ -266,7 +267,7 @@ export default function Services() {
                 className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${
                   active === i
                     ? "bg-brand-600 text-white shadow-lg shadow-brand-600/30"
-                    : "border border-white/15 bg-white/5 text-slate-200 hover:border-brand-400/50 hover:bg-white/10"
+                    : "border border-brand-950/15 bg-white text-brand-950 hover:border-brand-600/50 hover:bg-white"
                 }`}
               >
                 {s.icon}
@@ -281,13 +282,13 @@ export default function Services() {
           {/* Left: text */}
           <div>
             <h3
-              className="panel-in text-2xl font-extrabold text-white sm:text-3xl"
+              className="panel-in text-2xl font-extrabold text-brand-950 sm:text-3xl"
               style={{ animationDelay: "0ms" }}
             >
               {solution.headline}
             </h3>
             <p
-              className="panel-in mt-4 leading-relaxed text-slate-300"
+              className="panel-in mt-4 leading-relaxed text-slate-600"
               style={{ animationDelay: "90ms" }}
             >
               {solution.description}
@@ -299,14 +300,14 @@ export default function Services() {
                   className="panel-in flex items-start gap-3"
                   style={{ animationDelay: `${170 + i * 90}ms` }}
                 >
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-600/30 text-brand-300">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-600/15 text-brand-700">
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={3}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </span>
                   <span>
-                    <span className="font-bold text-white">{item.title}</span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-slate-300">{item.description}</span>
+                    <span className="font-bold text-brand-950">{item.title}</span>
+                    <span className="mt-0.5 block text-sm leading-relaxed text-slate-600">{item.description}</span>
                   </span>
                 </li>
               ))}
@@ -314,7 +315,7 @@ export default function Services() {
             <div className="panel-in mt-8 flex flex-wrap items-center gap-6" style={{ animationDelay: "540ms" }}>
               <a
                 href={solution.href}
-                className="inline-flex items-center gap-2 font-semibold text-brand-400 transition-colors hover:text-brand-300"
+                className="inline-flex items-center gap-2 font-semibold text-brand-700 transition-colors hover:text-brand-600"
               >
                 Learn more
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5}>
@@ -323,7 +324,7 @@ export default function Services() {
               </a>
               <a
                 href="/contact"
-                className="inline-flex items-center gap-2 font-semibold text-slate-200 transition-colors hover:text-brand-300"
+                className="inline-flex items-center gap-2 font-semibold text-brand-950 transition-colors hover:text-brand-600"
               >
                 Start an order
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5}>

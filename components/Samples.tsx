@@ -120,12 +120,13 @@ export default function Samples() {
   const slide = SLIDES[index];
 
   return (
-    <section id="samples" className="scroll-mt-20 bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 py-20 sm:py-28">
+    <section id="samples" className="scroll-mt-20 py-20 sm:py-28" style={{ backgroundImage: "linear-gradient(to bottom, #040D1C 0%, #E3F2FA 180px, #E3F2FA calc(100% - 180px), #081830 100%)" }}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="Before & after"
             title="Drag the handle. See the difference."
+            dark={false}
           />
         </Reveal>
 
