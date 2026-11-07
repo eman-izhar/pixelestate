@@ -7,9 +7,11 @@ import { useEffect, useRef, useState } from "react";
  * One fixed layer behind everything whose colour slowly morphs as you
  * scroll — dark navy in the dark sections, white in the light sections —
  * instead of a fixed gradient stripe you scroll past. Each change takes
- * about one viewport height of scrolling and finishes just before the
+ * up to one viewport height of scrolling and finishes just before the
  * next section arrives, eased, so slow scrolling means a slow colour
- * change — and content settles on its solid theme colour.
+ * change — and content settles on its solid theme colour. A change only
+ * ever runs in the empty stretch between two sections' contents, never
+ * underneath readable text (see the zone computation below).
  *
  * Sections themselves carry NO background on the homepage (their own
  * gradients/solid colours were removed); this layer is the only page
@@ -79,21 +81,35 @@ export default function ScrollBackground() {
           }
           next = current;
         } else {
-          // Morph zones END just before each section's top (not after it):
-          // the previous design centred zones on section tops, so a short
-          // section's content was centred on screen while its morph was
-          // still early — white testimonial text washed out on a still-
-          // light background. Ending each morph before the section arrives
-          // means content is on (or within a few percent of) its solid
-          // theme colour by the time it settles on screen. Zones are
-          // clamped to start no earlier than the previous zone's end, so
-          // short sections compress their morph instead of jumping.
+          // Content-anchored morph zones. Each morph ENDS just before its
+          // section's top (so content settles on its solid theme colour),
+          // and — the fix for the merged Stats + Testimonials section —
+          // each morph STARTS only after the previous section's content
+          // has scrolled past the middle of the screen. The old rule
+          // clamped a zone's start to the previous zone's end, which for
+          // the merged section landed at its TOP: the white→dark morph
+          // toward FAQ then ran across the whole merged section, so the
+          // testimonials sat on grey darkening to slate as you scrolled.
+          // Now a morph can only run in the empty stretch between two
+          // sections' contents, never underneath readable text. A zone is
+          // up to one viewport long; it shortens when the gap between
+          // contents is shorter, but it never jumps (start is also
+          // clamped to no earlier than the previous zone's end).
           let prevEnd = -Infinity;
           let prevColor: RGB = DARK;
+          let prevTop = 0; // top of the hero (page top) for the first stop
           let found = false;
           for (const s of stops) {
             const end = s.top - 0.2 * vh;
-            const start = Math.max(s.top - 1.2 * vh, prevEnd);
+            const prevHeight = s.top - prevTop;
+            // When the previous section's content leaves the viewport
+            // centre: for a pinned track (taller than the viewport) that
+            // is the pin release, one viewport before this section's top;
+            // for a normal section it is its bottom padding passing the
+            // centre, half a viewport plus ~100px before this top.
+            const prevLeavesCentre =
+              prevHeight > vh ? s.top - vh : s.top - 0.5 * vh - 100;
+            const start = Math.max(s.top - 1.0 * vh, prevLeavesCentre, prevEnd);
             if (y >= start && y <= end && end > start) {
               const t = (y - start) / (end - start);
               next = lerp(prevColor, s.color, smooth(Math.min(1, Math.max(0, t))));
@@ -102,6 +118,7 @@ export default function ScrollBackground() {
             }
             if (y > end) prevColor = s.color;
             prevEnd = end;
+            prevTop = s.top;
             if (y < start) break;
           }
           if (!found) next = prevColor;
