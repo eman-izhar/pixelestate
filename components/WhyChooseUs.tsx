@@ -111,7 +111,7 @@ export default function WhyChooseUs() {
     <section
       id="why-us"
       ref={ref}
-      className="relative scroll-mt-20"
+      className="relative scroll-mt-20 bg-brand-950"
       style={{
         ...(reduced ? {} : { height: "320vh" }),
       }}

@@ -3,44 +3,42 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Scroll-driven page background for the homepage.
- * One fixed layer behind everything whose colour slowly morphs as you
- * scroll — dark navy in the dark sections, white in the light sections —
- * instead of a fixed gradient stripe you scroll past. Each change takes
- * up to one viewport height of scrolling and finishes just before the
- * next section arrives, eased, so slow scrolling means a slow colour
- * change — and content settles on its solid theme colour. A change only
- * ever runs in the empty stretch between two sections' contents, never
- * underneath readable text (see the zone computation below).
+ * Scroll-driven page background for the homepage — spacer-based.
  *
- * Sections themselves carry NO background on the homepage (their own
- * gradients/solid colours were removed); this layer is the only page
- * background, so the morph is continuous from top to bottom. Text and
- * card colours still flip per section (dark sections: white text,
- * light sections: dark navy text), so content is readable once it
- * settles in its section — during the morph itself the background
- * passes through mid blue-greys, which is the intended slow change.
+ * Every homepage section now carries its OWN solid background (white
+ * sections bg-white, dark sections bg-brand-950), so text is always on
+ * solid colour. The colour change between sections happens only inside
+ * the empty MorphStretch bands between them: this fixed layer behind
+ * everything shows through the transparent stretches and morphs from
+ * one section's colour to the next as you scroll through a stretch.
+ * A stretch is 60vh tall and the morph runs across the whole stretch
+ * plus one viewport of scrolling (entering at the bottom to exiting at
+ * the top), eased — slow, with no text ever on a mid-morph colour.
  *
- * Reduced motion: no morph — the background jumps straight to the
- * current section's theme colour at each boundary, so text is always
- * on its matching solid colour.
+ * Earlier designs tried to morph across section boundaries themselves
+ * (zones centred on or ending at section tops). They all failed the
+ * same way: with sections sitting right next to each other there is no
+ * empty scroll distance, so every morph ran while some text was
+ * entering or leaving the screen and the text sat on grey. Moving the
+ * morph into dedicated empty stretches is what finally separates the
+ * colour change from the text.
+ *
+ * Reduced motion: no morph — the background jumps to the next section's
+ * colour at each stretch's top. Sections keep their solid backgrounds
+ * either way, so text is always readable.
  */
 
 type RGB = [number, number, number];
 const DARK: RGB = [4, 13, 28]; // brand-950
 const WHITE: RGB = [255, 255, 255];
 
-// Sections in scroll order after the hero (hero zone itself is dark).
-const STOPS: { id: string; color: RGB }[] = [
-  { id: "services", color: WHITE },
-  { id: "why-us", color: DARK },
-  { id: "samples", color: WHITE },
-  { id: "process", color: DARK },
-  { id: "stats-testimonials", color: WHITE },
-  { id: "faq", color: DARK },
-  { id: "contact", color: DARK },
-];
-
+const parse = (s: string | null, fallback: RGB): RGB => {
+  if (!s) return fallback;
+  const parts = s.split(",").map((n) => parseInt(n.trim(), 10));
+  return parts.length === 3 && parts.every((n) => !Number.isNaN(n))
+    ? [parts[0], parts[1], parts[2]]
+    : fallback;
+};
 const lerp = (a: RGB, b: RGB, t: number): RGB => [
   Math.round(a[0] + (b[0] - a[0]) * t),
   Math.round(a[1] + (b[1] - a[1]) * t),
@@ -49,10 +47,12 @@ const lerp = (a: RGB, b: RGB, t: number): RGB => [
 const css = (c: RGB) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
+type Stretch = { top: number; height: number; from: RGB; to: RGB };
+
 export default function ScrollBackground() {
   const [color, setColor] = useState(css(DARK));
   const colorRef = useRef(css(DARK));
-  const topsRef = useRef<{ top: number; color: RGB }[]>([]);
+  const stretchesRef = useRef<Stretch[]>([]);
   const reducedRef = useRef(false);
 
   useEffect(() => {
@@ -60,69 +60,42 @@ export default function ScrollBackground() {
 
     const measure = () => {
       const y = window.scrollY;
-      topsRef.current = STOPS.map((s) => {
-        const el = document.getElementById(s.id);
-        return el ? { top: el.getBoundingClientRect().top + y, color: s.color } : null;
-      }).filter((t): t is { top: number; color: RGB } => t !== null);
+      stretchesRef.current = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-morph-from]")
+      ).map((el) => ({
+        top: el.getBoundingClientRect().top + y,
+        height: el.getBoundingClientRect().height,
+        from: parse(el.dataset.morphFrom ?? null, DARK),
+        to: parse(el.dataset.morphTo ?? null, DARK),
+      }));
     };
 
     const compute = () => {
       const y = window.scrollY;
       const vh = window.innerHeight;
-      const stops = topsRef.current;
-      let next = DARK;
-      if (stops.length > 0) {
+      const stretches = stretchesRef.current;
+      let next = stretches.length > 0 ? stretches[0].from : DARK;
+      for (const s of stretches) {
+        // The stretch is on screen while scrolling from (top - vh)
+        // (it first appears at the viewport bottom) to
+        // (top + height) (it has left at the viewport top).
+        const start = s.top - vh;
+        const end = s.top + s.height;
         if (reducedRef.current) {
-          // Solid theme of the section whose top has passed.
-          let current = DARK;
-          for (const s of stops) {
-            if (y >= s.top) current = s.color;
-            else break;
-          }
-          next = current;
-        } else {
-          // Content-anchored morph zones. Each morph ENDS just before its
-          // section's top (so content settles on its solid theme colour),
-          // and — the fix for the merged Stats + Testimonials section —
-          // each morph STARTS only after the previous section's content
-          // has scrolled past the middle of the screen. The old rule
-          // clamped a zone's start to the previous zone's end, which for
-          // the merged section landed at its TOP: the white→dark morph
-          // toward FAQ then ran across the whole merged section, so the
-          // testimonials sat on grey darkening to slate as you scrolled.
-          // Now a morph can only run in the empty stretch between two
-          // sections' contents, never underneath readable text. A zone is
-          // up to one viewport long; it shortens when the gap between
-          // contents is shorter, but it never jumps (start is also
-          // clamped to no earlier than the previous zone's end).
-          let prevEnd = -Infinity;
-          let prevColor: RGB = DARK;
-          let prevTop = 0; // top of the hero (page top) for the first stop
-          let found = false;
-          for (const s of stops) {
-            const end = s.top - 0.2 * vh;
-            const prevHeight = s.top - prevTop;
-            // When the previous section's content leaves the viewport
-            // centre: for a pinned track (taller than the viewport) that
-            // is the pin release, one viewport before this section's top;
-            // for a normal section it is its bottom padding passing the
-            // centre, half a viewport plus ~100px before this top.
-            const prevLeavesCentre =
-              prevHeight > vh ? s.top - vh : s.top - 0.5 * vh - 100;
-            const start = Math.max(s.top - 1.0 * vh, prevLeavesCentre, prevEnd);
-            if (y >= start && y <= end && end > start) {
-              const t = (y - start) / (end - start);
-              next = lerp(prevColor, s.color, smooth(Math.min(1, Math.max(0, t))));
-              found = true;
-              break;
-            }
-            if (y > end) prevColor = s.color;
-            prevEnd = end;
-            prevTop = s.top;
-            if (y < start) break;
-          }
-          if (!found) next = prevColor;
+          if (y >= s.top) next = s.to;
+          else break;
+          continue;
         }
+        if (y >= start && y <= end) {
+          const t = (y - start) / (end - start);
+          next = lerp(s.from, s.to, smooth(Math.min(1, Math.max(0, t))));
+          break;
+        }
+        if (y > end) {
+          next = s.to;
+          continue;
+        }
+        break; // before this stretch: colour is the previous stretch's `to`
       }
       const str = css(next);
       if (str !== colorRef.current) {
@@ -136,12 +109,12 @@ export default function ScrollBackground() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(compute);
     };
-    measure();
-    compute();
     const onResize = () => {
       measure();
       compute();
     };
+    measure();
+    compute();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     window.addEventListener("load", onResize);

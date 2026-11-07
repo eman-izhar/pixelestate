@@ -120,7 +120,7 @@ export default function Samples() {
   const slide = SLIDES[index];
 
   return (
-    <section id="samples" className="scroll-mt-20 py-20 sm:py-28">
+    <section id="samples" className="scroll-mt-20 bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading

@@ -99,7 +99,7 @@ export default function Process() {
   const ctaActive = reducedMotion || progress >= 0.9;
 
   return (
-    <section ref={sectionRef} id="process" className="relative scroll-mt-20 md:h-[300vh]">
+    <section ref={sectionRef} id="process" className="relative scroll-mt-20 bg-brand-950 md:h-[300vh]">
       <div className="flex flex-col justify-center py-20 sm:py-28 md:sticky md:top-0 md:h-svh md:overflow-hidden md:py-0">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>

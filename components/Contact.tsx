@@ -49,7 +49,7 @@ export default function Contact() {
     "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/20";
 
   return (
-    <section id="contact" className="scroll-mt-20">
+    <section id="contact" className="scroll-mt-20 bg-brand-950">
       {/* Final CTA band */}
       <div className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 py-20 sm:py-24">
         <div aria-hidden="true" className="drift pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-brand-600/25 blur-3xl" />
