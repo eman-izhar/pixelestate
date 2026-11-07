@@ -88,7 +88,7 @@ export default function StatsBand() {
   const lineWidth = reducedMotion ? "100%" : started ? "100%" : "0%";
 
   return (
-    <section id="stats" className="py-16 sm:py-20">
+    <div id="stats" className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div ref={gridRef} className="relative">
           <div aria-hidden="true" className="absolute left-0 right-0 top-[5px] hidden lg:block">
@@ -119,6 +119,6 @@ export default function StatsBand() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

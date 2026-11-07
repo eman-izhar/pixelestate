@@ -34,9 +34,8 @@ const STOPS: { id: string; color: RGB }[] = [
   { id: "why-us", color: DARK },
   { id: "samples", color: WHITE },
   { id: "process", color: DARK },
-  { id: "stats", color: WHITE },
-  { id: "testimonials", color: DARK },
-  { id: "faq", color: WHITE },
+  { id: "stats-testimonials", color: WHITE },
+  { id: "faq", color: DARK },
   { id: "contact", color: DARK },
 ];
 

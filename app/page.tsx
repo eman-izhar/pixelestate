@@ -18,8 +18,10 @@ export default function Home() {
       <WhyChooseUs />
       <Samples />
       <Process />
-      <StatsBand />
-      <Testimonials />
+      <section id="stats-testimonials" className="scroll-mt-20">
+        <StatsBand />
+        <Testimonials />
+      </section>
       <FAQ />
       <Contact />
     </>

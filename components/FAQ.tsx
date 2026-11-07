@@ -38,8 +38,8 @@ const FAQS = [
 function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
   return (
     <div
-      className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
-        open ? "border-brand-600/40 shadow-lg shadow-black/30" : "border-brand-950/10 shadow-sm hover:border-brand-950/20 hover:shadow-md"
+      className={`overflow-hidden rounded-2xl border bg-white/[0.04] transition-all duration-300 ${
+        open ? "border-brand-600/40 shadow-lg shadow-black/30" : "border-white/10 shadow-sm hover:border-brand-400/40 hover:shadow-md"
       }`}
     >
       <button
@@ -47,10 +47,10 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
       >
-        <span className="font-bold text-brand-950">{q}</span>
+        <span className="font-bold text-white">{q}</span>
         <span
           className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-all duration-300 ${
-            open ? "rotate-45 bg-brand-600 text-white" : "bg-brand-950/5 text-brand-700"
+            open ? "rotate-45 bg-brand-600 text-white" : "bg-white/5 text-brand-300"
           }`}
           aria-hidden="true"
         >
@@ -63,7 +63,7 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
         className={`grid transition-all duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
       >
         <div className="overflow-hidden">
-          <p className="px-6 pb-6 text-sm leading-relaxed text-slate-600">{a}</p>
+          <p className="px-6 pb-6 text-sm leading-relaxed text-slate-300">{a}</p>
         </div>
       </div>
     </div>
@@ -81,7 +81,6 @@ export default function FAQ() {
             eyebrow="FAQ"
             title="Questions, answered"
             subtitle="Everything photographers usually ask before their first order."
-            dark={false}
           />
         </Reveal>
         <div className="mt-12 space-y-4">
