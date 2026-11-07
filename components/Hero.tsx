@@ -120,10 +120,6 @@ export default function Hero() {
           {/* Text layered on top of the slider — in normal flow so the panel
               grows to fit content on mobile (nothing gets clipped) */}
           <div className="relative z-30 flex min-h-[85vh] flex-col items-center justify-center px-6 pb-24 pt-16 text-center sm:px-6 lg:min-h-[1080px]">
-            <p className="hero-in inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-200 backdrop-blur-sm">
-              <span className="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true" />
-              The professional real estate photo and video editing company
-            </p>
             {/* Clickable headline — tap it and the text flashes through color */}
             <div
               role="button"
