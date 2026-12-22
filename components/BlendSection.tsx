@@ -58,7 +58,7 @@ export default function BlendSection({
 
     const apply = () => {
       if (reduced) {
-        el.style.backgroundColor = css(WHITE);
+        el.style.background = `linear-gradient(to bottom, ${css(NAVY)} 0, ${css(WHITE)} 20vh, ${css(WHITE)} calc(100% - 20vh), ${css(NAVY)} 100%)`;
         el.style.setProperty("--ink", css(INK_DARK));
         el.style.setProperty("--ink-soft", css(SOFT_DARK));
         el.style.setProperty("--ink-accent", css(ACCENT_DARK));
@@ -76,7 +76,12 @@ export default function BlendSection({
       const p = smooth(Math.min(pIn, pOut));
       // Text flips across the middle of the melt, so contrast holds.
       const inkP = smooth(clamp01((p - 0.4) / 0.2));
-      el.style.backgroundColor = css(lerp(NAVY, WHITE, p));
+      // Spatial blend at both edges (always navy, matching the dark
+      // neighbours) around a centre colour that melts with scroll —
+      // so the join itself is blended, never a sharp line, and the
+      // mid-melt state is a gradient, never a flat slab.
+      const centre = css(lerp(NAVY, WHITE, p));
+      el.style.background = `linear-gradient(to bottom, ${css(NAVY)} 0, ${centre} 20vh, ${centre} calc(100% - 20vh), ${css(NAVY)} 100%)`;
       el.style.setProperty("--ink", css(lerp(INK_LIGHT, INK_DARK, inkP)));
       el.style.setProperty("--ink-soft", css(lerp(SOFT_LIGHT, SOFT_DARK, inkP)));
       el.style.setProperty("--ink-accent", css(lerp(ACCENT_LIGHT, ACCENT_DARK, inkP)));
@@ -112,7 +117,7 @@ export default function BlendSection({
       className={className}
       style={
         {
-          backgroundColor: css(NAVY),
+          background: css(NAVY),
           "--ink": css(INK_LIGHT),
           "--ink-soft": css(SOFT_LIGHT),
           "--ink-accent": css(ACCENT_LIGHT),

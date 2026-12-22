@@ -121,7 +121,7 @@ export default function Samples() {
   const slide = SLIDES[index];
 
   return (
-    <BlendSection id="samples" className="scroll-mt-20 py-20 sm:py-28">
+    <BlendSection id="samples" className="scroll-mt-20 py-[22vh]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading

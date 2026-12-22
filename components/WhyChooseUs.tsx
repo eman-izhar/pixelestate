@@ -99,11 +99,11 @@ export default function WhyChooseUs() {
   const headT = reduced ? 1 : Math.min(1, progress / 0.2);
   const headVw = 5.5 * (1 - 0.3 * headT);
 
-  // Card i reveals across [0.12 + i*0.18, +0.12], one by one, promptly.
+  // Card i reveals across [0.08 + i*0.16, +0.1], one by one, promptly.
   const cardP = (i: number) => {
     if (reduced) return 1;
-    const start = 0.12 + i * 0.18;
-    return Math.min(1, Math.max(0, (progress - start) / 0.12));
+    const start = 0.08 + i * 0.16;
+    return Math.min(1, Math.max(0, (progress - start) / 0.1));
   };
 
 
@@ -113,7 +113,7 @@ export default function WhyChooseUs() {
       ref={ref}
       className="relative scroll-mt-20 bg-brand-950"
       style={{
-        ...(reduced ? {} : { height: "260vh" }),
+        ...(reduced ? {} : { height: "200vh" }),
       }}
     >
       {/* Screen-reader heading (the giant text is decorative) */}
