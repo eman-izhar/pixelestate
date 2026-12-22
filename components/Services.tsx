@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
+import BlendSection from "./BlendSection";
 import Reveal from "./Reveal";
 
 type SubService = { title: string; description: string };
@@ -245,14 +246,14 @@ export default function Services() {
   const solution = SOLUTIONS[active];
 
   return (
-    <section id="services" className="scroll-mt-20 bg-white py-20 sm:py-28">
+    <BlendSection id="services" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="What We Deliver"
             title="Every asset your listing needs, under one roof"
             subtitle="Four things we do, all to the same standard. Pick a tab and see exactly what you get for each one."
-            dark={false}
+            blend
           />
         </Reveal>
 
@@ -267,8 +268,17 @@ export default function Services() {
                 className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${
                   active === i
                     ? "bg-brand-600 text-white shadow-lg shadow-brand-600/30"
-                    : "border border-brand-950/15 bg-white text-brand-950 hover:border-brand-600/50 hover:bg-white"
+                    : "border hover:border-brand-600/50"
                 }`}
+                style={
+                  active === i
+                    ? undefined
+                    : {
+                        borderColor: "var(--line)",
+                        backgroundColor: "var(--chip)",
+                        color: "var(--ink)",
+                      }
+                }
               >
                 {s.icon}
                 {s.tab}
@@ -283,14 +293,14 @@ export default function Services() {
           {/* Left: text */}
           <div>
             <h3
-              className="panel-in text-2xl font-extrabold text-brand-950 sm:text-3xl"
-              style={{ animationDelay: "0ms" }}
+              className="panel-in text-2xl font-extrabold sm:text-3xl"
+              style={{ animationDelay: "0ms", color: "var(--ink)" }}
             >
               {solution.headline}
             </h3>
             <p
-              className="panel-in mt-4 leading-relaxed text-slate-600"
-              style={{ animationDelay: "90ms" }}
+              className="panel-in mt-4 leading-relaxed"
+              style={{ animationDelay: "90ms", color: "var(--ink-soft)" }}
             >
               {solution.description}
             </p>
@@ -301,14 +311,17 @@ export default function Services() {
                   className="panel-in flex items-start gap-3"
                   style={{ animationDelay: `${170 + i * 90}ms` }}
                 >
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-600/15 text-brand-700">
+                  <span
+                    className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full"
+                    style={{ backgroundColor: "rgba(88, 184, 216, 0.16)", color: "var(--ink-accent)" }}
+                  >
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={3}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </span>
                   <span>
-                    <span className="font-bold text-brand-950">{item.title}</span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-slate-600">{item.description}</span>
+                    <span className="font-bold" style={{ color: "var(--ink)" }}>{item.title}</span>
+                    <span className="mt-0.5 block text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>{item.description}</span>
                   </span>
                 </li>
               ))}
@@ -316,7 +329,8 @@ export default function Services() {
             <div className="panel-in mt-8 flex flex-wrap items-center gap-6" style={{ animationDelay: "540ms" }}>
               <a
                 href={solution.href}
-                className="inline-flex items-center gap-2 font-semibold text-brand-700 transition-colors hover:text-brand-600"
+                className="inline-flex items-center gap-2 font-semibold transition-colors hover:text-brand-600"
+                style={{ color: "var(--ink-accent)" }}
               >
                 Learn more
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5}>
@@ -325,7 +339,8 @@ export default function Services() {
               </a>
               <a
                 href="/contact"
-                className="inline-flex items-center gap-2 font-semibold text-brand-950 transition-colors hover:text-brand-600"
+                className="inline-flex items-center gap-2 font-semibold transition-colors hover:text-brand-600"
+                style={{ color: "var(--ink)" }}
               >
                 Start an order
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5}>
@@ -342,6 +357,6 @@ export default function Services() {
         </div>
         </Reveal>
       </div>
-    </section>
+    </BlendSection>
   );
 }

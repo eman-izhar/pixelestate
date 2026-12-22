@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
+import BlendSection from "./BlendSection";
 import Reveal from "./Reveal";
 
 /**
@@ -120,13 +121,13 @@ export default function Samples() {
   const slide = SLIDES[index];
 
   return (
-    <section id="samples" className="scroll-mt-20 bg-white py-20 sm:py-28">
+    <BlendSection id="samples" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="Before & after"
             title="Drag the handle. See the difference."
-            dark={false}
+            blend
           />
         </Reveal>
 
@@ -243,6 +244,6 @@ export default function Samples() {
           </div>
         </Reveal>
       </div>
-    </section>
+    </BlendSection>
   );
 }

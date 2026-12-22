@@ -32,13 +32,12 @@ export default function Testimonials() {
             eyebrow="Client words"
             title="Photographers who stopped worrying about editing"
             subtitle="Don't take our word for it — here's what the teams who trust us with their listings say."
-            dark={false}
           />
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
             <Reveal key={t.name} delay={i * 120}>
-              <figure className="flex h-full flex-col rounded-2xl border border-brand-950/10 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand-600/40 hover:shadow-xl hover:shadow-brand-950/10">
+              <figure className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-8 transition-all duration-300 hover:-translate-y-2 hover:border-brand-400/40 hover:bg-white/[0.07]">
                 <div className="flex gap-1 text-brand-400" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, s) => (
                     <svg key={s} viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
@@ -46,12 +45,12 @@ export default function Testimonials() {
                     </svg>
                   ))}
                 </div>
-                <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-slate-600">
+                <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-slate-300">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
-                <figcaption className="mt-6 border-t border-brand-950/10 pt-5">
-                  <p className="font-bold text-brand-950">{t.name}</p>
-                  <p className="text-sm text-slate-500">{t.role}</p>
+                <figcaption className="mt-6 border-t border-white/10 pt-5">
+                  <p className="font-bold text-white">{t.name}</p>
+                  <p className="text-sm text-slate-400">{t.role}</p>
                 </figcaption>
               </figure>
             </Reveal>

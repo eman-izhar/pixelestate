@@ -92,7 +92,7 @@ export default function StatsBand() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div ref={gridRef} className="relative">
           <div aria-hidden="true" className="absolute left-0 right-0 top-[5px] hidden lg:block">
-            <div className="absolute inset-x-0 h-0.5 bg-brand-950/10" />
+            <div className="absolute inset-x-0 h-0.5 bg-white/10" />
             <div
               className="absolute inset-y-0 left-0 h-0.5 bg-gradient-to-r from-brand-800 via-brand-600 to-brand-400 shadow-[0_0_12px_rgba(27,90,138,0.5)]"
               style={{
@@ -109,10 +109,10 @@ export default function StatsBand() {
                     aria-hidden="true"
                     className="absolute left-1/2 top-0 hidden h-3 w-3 -translate-x-1/2 rounded-full bg-brand-600 shadow-[0_0_14px_rgba(27,90,138,0.6)] lg:block"
                   />
-                  <p className="bg-gradient-to-r from-brand-800 to-brand-600 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">
+                  <p className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">
                     <CountUp value={s.value} suffix={s.suffix} started={started} reducedMotion={reducedMotion} />
                   </p>
-                  <p className="mt-2 text-sm font-medium text-slate-600">{s.label}</p>
+                  <p className="mt-2 text-sm font-medium text-slate-400">{s.label}</p>
                 </div>
               </Reveal>
             ))}
