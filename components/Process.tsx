@@ -93,13 +93,13 @@ export default function Process() {
 
   // Step 1 is on from the moment you enter the section; step 2 when
   // the line is about halfway across; step 3 near the end of the pin.
-  const thresholds = [0, 0.28, 0.52];
+  const thresholds = [0, 0.22, 0.42];
   // Line fill: 0% at the start, 100% when step 3 switches on.
   const fill = Math.min(100, Math.max(0, (progress / thresholds[2]) * 100));
-  const ctaActive = reducedMotion || progress >= 0.6;
+  const ctaActive = reducedMotion || progress >= 0.5;
 
   return (
-    <section ref={sectionRef} id="process" className="relative scroll-mt-20 bg-brand-950 md:h-[190vh]">
+    <section ref={sectionRef} id="process" className="relative scroll-mt-20 bg-brand-950 md:h-[150vh]">
       <div className="flex flex-col justify-center py-20 sm:py-28 md:sticky md:top-0 md:h-svh md:overflow-hidden md:py-0">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>

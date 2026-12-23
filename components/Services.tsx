@@ -246,7 +246,7 @@ export default function Services() {
   const solution = SOLUTIONS[active];
 
   return (
-    <BlendSection id="services" className="scroll-mt-20 py-[22vh]">
+    <BlendSection id="services" className="scroll-mt-20 py-[27vh]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
